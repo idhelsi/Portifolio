@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Douglas Peltier",
     images: [
       {
-        url: "/imagens/land.jpg", // Substitua com a URL da sua imagem
+        url: "/imagens/land.jpg", 
         width: 1200,
         height: 630,
         alt: "Imagem de compartilhamento do portfólio de Douglas",
