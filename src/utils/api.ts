@@ -1,5 +1,6 @@
 import { fixados } from "@/components/fixed-card-item";
 import { projetoLinguagens } from "@/data/projetoslinguagens";
+import { projetosFallback } from "@/data/projetosfallback";
 import axios from "axios";
 
 const request = axios.create({
@@ -15,16 +16,28 @@ const addLanguages = (repos: any[]) => repos.map((repo) => ({
 
 export const api = {
     getProjetos: async () => {
-        const req = await request('/repos?sort=created&direction=desc');
-        return addLanguages(req.data.filter((repo: any) => 
-            !fixados.includes(repo.name.toLowerCase())
-        ));
+        try {
+            const req = await request('/repos?sort=created&direction=desc');
+            return addLanguages(req.data.filter((repo: any) => 
+                !fixados.includes(repo.name.toLowerCase())
+            ));
+        } catch {
+            return addLanguages(projetosFallback.filter((repo: any) => 
+                !fixados.includes(repo.name.toLowerCase())
+            ));
+        }
     },
     
     getProjetosFixados: async () => {
-        const res = await request.get("/repos?sort=created&direction=desc");
-        return addLanguages(res.data.filter((repo: any) =>
-            fixados.includes(repo.name.toLowerCase())
-        ));
+        try {
+            const res = await request.get("/repos?sort=created&direction=desc");
+            return addLanguages(res.data.filter((repo: any) =>
+                fixados.includes(repo.name.toLowerCase())
+            ));
+        } catch {
+            return addLanguages(projetosFallback.filter((repo: any) =>
+                fixados.includes(repo.name.toLowerCase())
+            ));
+        }
     },
 }
