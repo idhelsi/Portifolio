@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Douglas Peltier",
     images: [
       {
-        url: "/imagens/land.jpg", 
+        url: "/imagens/og.jpg", 
         width: 1200,
         height: 630,
         alt: "Imagem de compartilhamento do portfólio de Douglas",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Douglas Peltier",
     description: "Portifólio de Douglas",
-    images: ["https://douglas.eco.br/imagens/land.png"],
+    images: ["/imagens/og.jpg"],
   },
 };
 
