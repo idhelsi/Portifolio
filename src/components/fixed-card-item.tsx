@@ -32,6 +32,14 @@ const linguagemCores: { [key: string]: string } = {
   node: "bg-green-500",
   laravel: "bg-red-600",
   python: "bg-blue-800",
+  "next.js": "bg-black",
+  prisma: "bg-teal-700",
+  stripe: "bg-indigo-600",
+  zustand: "bg-amber-700",
+  zod: "bg-blue-700",
+  firebase: "bg-orange-500",
+  mui: "bg-sky-600",
+  "styled components": "bg-pink-600",
 };
 
 // Repositórios fixados (em minúsculo)
