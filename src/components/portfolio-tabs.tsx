@@ -1,0 +1,21 @@
+"use client";
+
+import { useState } from "react";
+import { AboutTab } from "./about-tab";
+import { ProjectsTab } from "./projects-tab";
+
+type Tab = "projects" | "about";
+
+export const PortfolioTabs = () => {
+  const [activeTab, setActiveTab] = useState<Tab>("projects");
+
+  return (
+    <section className="mx-auto max-w-6xl px-3 py-10 lg:px-0" aria-label="Projetos e sobre mim">
+      <div className="mb-8 flex rounded-full bg-[#17161b] p-1" role="tablist" aria-label="Abas do portfólio">
+        <button type="button" role="tab" aria-selected={activeTab === "projects"} onClick={() => setActiveTab("projects")} className={`flex-1 rounded-full px-5 py-3 font-bold transition ${activeTab === "projects" ? "bg-[#dfdfe4] text-[#17161b]" : "text-[#a7adb8]"}`}>Projetos</button>
+        <button type="button" role="tab" aria-selected={activeTab === "about"} onClick={() => setActiveTab("about")} className={`flex-1 rounded-full px-5 py-3 font-bold transition ${activeTab === "about" ? "bg-[#dfdfe4] text-[#17161b]" : "text-[#a7adb8]"}`}>Sobre mim</button>
+      </div>
+      {activeTab === "projects" ? <ProjectsTab /> : <AboutTab />}
+    </section>
+  );
+};

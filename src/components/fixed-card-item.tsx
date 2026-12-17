@@ -12,6 +12,7 @@ type Projeto = {
   photo: string;
   html_url: string;
   language: string;
+  languages?: string[];
   owner: {
     avatar_url: string;
   };
@@ -113,15 +114,7 @@ export const FixedCardItem = () => {
               />
               <h4 className="text-xl font-bold mb-2 text-titulo">{item.name}</h4>
               <div className="flex flex-wrap gap-2">
-                <span
-                  className={`${
-                    item.language
-                      ? linguagemCores[item.language.toLowerCase()] || "bg-gray-500"
-                      : "bg-gray-500"
-                  } text-white px-2 py-1 rounded`}
-                >
-                  {item.language || "Desconhecida"}
-                </span>
+                {(item.languages?.length ? item.languages : [item.language || "Desconhecida"]).map((language) => (<span key={language} className={`${linguagemCores[language.toLowerCase()] || "bg-gray-500"} text-white px-2 py-1 rounded`}>{language}</span>))}
               </div>
               <p className="mt-2 h-20 text-[#798189]">{item.description}</p>
             </div>
