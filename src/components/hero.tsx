@@ -32,7 +32,7 @@ export const Hero = ({ name, prof, description }: Props) => {
                     />
 
                     <Social 
-                        url="in/douglas-peltier-a982ba28b"
+                        url="https://www.linkedin.com/in/douglas-peltier"
                         icon={faLinkedin}
                     />
 
