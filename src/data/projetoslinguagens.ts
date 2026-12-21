@@ -27,4 +27,6 @@ export const projetoLinguagens: { [key: string]: string[] } = {
   "jogo-da-velha": ["JavaScript", "CSS", "HTML"],
   "idhelsi": [],
   "flappy-bird": ["JavaScript", "CSS", "HTML"],
+  "blackhawk-studio": ["JavaScript", "CSS", "React", "Next.js"],
+  "wow-ed": ["TypeScript", "CSS", "JavaScript", "React", "Next.js", "Prisma"],
 };
