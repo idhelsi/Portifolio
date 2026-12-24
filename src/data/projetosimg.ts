@@ -23,5 +23,7 @@ export const projetoImagens: { [key: string]: string[] } = {
     "react-memoria": ["/projimg/rmemo-1.png", "/projimg/rmemo-2.png"],
     "multform": ["/projimg/mform-1.png", "/projimg/mform-2.png", "/projimg/mform-3.png"],
     "rpg": ["/projimg/rpg-1.png"],
+    "projeto-pizza": ["/projimg/piza-1.png"],
+    "portifolio": ["/projimg/portifolio-1.png"],
     
   };

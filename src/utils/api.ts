@@ -29,15 +29,16 @@ export const api = {
     },
     
     getProjetosFixados: async () => {
+        const ordenar = (repos: any[]) => addLanguages(repos
+            .filter((repo: any) => fixados.includes(repo.name.toLowerCase()))
+            .sort((a: any, b: any) =>
+                fixados.indexOf(a.name.toLowerCase()) - fixados.indexOf(b.name.toLowerCase())
+            ));
         try {
             const res = await request.get("/repos?sort=created&direction=desc");
-            return addLanguages(res.data.filter((repo: any) =>
-                fixados.includes(repo.name.toLowerCase())
-            ));
+            return ordenar(res.data);
         } catch {
-            return addLanguages(projetosFallback.filter((repo: any) =>
-                fixados.includes(repo.name.toLowerCase())
-            ));
+            return ordenar(projetosFallback);
         }
     },
 }

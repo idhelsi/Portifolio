@@ -43,7 +43,7 @@ const linguagemCores: { [key: string]: string } = {
 };
 
 // Repositórios fixados (em minúsculo)
-export const fixados = ["clone-twitter-frontend", "briefing-marca", "starbuck", "e-commerce"];
+export const fixados = ["projeto-pizza", "loja-giga-tech", "portifolio", "clone-twitter-frontend", "expense-tracker", "briefing-marca"];
 
 export const FixedCardItem = () => {
   const [loading, setLoading] = useState(true);

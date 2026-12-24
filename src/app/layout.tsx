@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 
 // Metadata padrão para o site
 export const metadata: Metadata = {
-  metadataBase: new URL("https://douglas.eco.br"),
+  metadataBase: new URL("https://helsi-d.vercel.app"),
   title: "Douglas Peltier",
-  description: "Portifólio de Douglas",
+  description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
   icons: {
     icon: "/imagens/favico.png",
   },
   openGraph: {
     title: "Douglas Peltier",
-    description: "Portifólio de Douglas",
-    url: "https://douglas.eco.br", 
+    description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
+    url: "https://helsi-d.vercel.app", 
     siteName: "Douglas Peltier",
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Douglas Peltier",
-    description: "Portifólio de Douglas",
+    description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
     images: ["/imagens/og.jpg"],
   },
 };
@@ -50,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
