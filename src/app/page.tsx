@@ -6,7 +6,7 @@ import { getProjetos } from "@/utils/api";
 const Page = async () => {
   const { fixados, projetos } = await getProjetos();
   return (
-    <div className="min-h-screen w-full overflow-hidden">
+    <div className="dh-theme-portfolio min-h-screen w-full overflow-hidden">
       <Hero
         name=" Douglas"
         prof="Desenvolvedor Front-End | React, TypeScript e Liferay"
