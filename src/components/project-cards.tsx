@@ -51,7 +51,7 @@ export const ProjectCards = ({ projetos }: { projetos: Projeto[] }) => {
 
   return (
     <>
-      {projetos.map((item) => {
+      {projetos.map((item, index) => {
         const nome = item.name.toLowerCase();
         const imagens = projetoImagens[nome];
         const imagemParaMostrar =
@@ -59,10 +59,18 @@ export const ProjectCards = ({ projetos }: { projetos: Projeto[] }) => {
             ? imagens[imagemAtual[nome] ?? 0]
             : `https://opengraph.githubassets.com/1/idhelsi/${item.name}`;
 
+        const posicaoMd = index % 2 === 0 ? "dh-start-md-1" : "dh-start-md-7";
+        const posicaoDesktop =
+          index % 3 === 0
+            ? "dh-start-1024-1"
+            : index % 3 === 1
+              ? "dh-start-1024-5"
+              : "dh-start-1024-9";
+
         return (
           <article
             key={item.id}
-            className="flex flex-col overflow-hidden rounded-lg bg-[#17161b] p-3 shadow-lg"
+            className={`dh-start-1 dh-end-12 ${posicaoMd} dh-end-md-6 ${posicaoDesktop} dh-end-1024-4 flex flex-col overflow-hidden rounded-lg bg-[#17161b] p-3 shadow-lg`}
           >
             <a
               href={item.html_url}

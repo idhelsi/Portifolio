@@ -1,3 +1,7 @@
+@import "../styles/dh/tokens.css";
+@import "../styles/dh/utilities.css";
+@import "../styles/dh/theme-portfolio.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

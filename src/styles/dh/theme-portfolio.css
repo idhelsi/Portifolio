@@ -1,0 +1,85 @@
+/* ============================================================
+   dh- tema oficial do portfólio — variante documentada
+   Catálogo: src/styles/dh/README.md
+
+   Este arquivo só define tokens do tema e a variante de
+   breakpoint 1024px. Ele não redefine classes dh- nem muda o
+   visual aprovado: cada valor reproduz a geometria atual.
+   ============================================================ */
+
+.dh-theme-portfolio {
+  --dh-container: 1200px;
+  --dh-grid-pad: 20px;
+  --dh-grid-gap: 24px;
+  --dh-section-pad: 40px;
+  --dh-color-text: #dfdfe4;
+  --dh-font-family: "Roboto", sans-serif;
+}
+
+@media (min-width: 1024px) {
+  .dh-theme-portfolio {
+    --dh-grid-pad: 24px;
+  }
+
+  /* Variante de catálogo: o portfólio aprovado vira 3 cards
+     por linha em 1024px, enquanto dh-lg começa em 992px. */
+  .dh-start-1024-1 {
+    grid-column-start: 1;
+  }
+
+  .dh-start-1024-5 {
+    grid-column-start: 5;
+  }
+
+  .dh-start-1024-9 {
+    grid-column-start: 9;
+  }
+
+  .dh-end-1024-4 {
+    grid-column-end: span 4;
+  }
+}
+
+/* Compensação estrutural nomeada: abas e Sobre mim ocupavam
+   margem de 12px no mobile; os cards ocupavam 20px. O grid
+   usa 20px para preservar os cards, então só esses dois
+   blocos expandem 8px por lado abaixo de 1024px. */
+.portfolio-grid-compensation {
+  margin-inline: -8px;
+}
+
+@media (min-width: 1024px) {
+  .portfolio-grid-compensation {
+    margin-inline: 0;
+  }
+}
+
+/* Títulos dentro do grid: preserva x=24px no mobile e o
+   espaçamento aprovado entre abas, Fixados e Projetos. */
+.portfolio-section-head {
+  margin-bottom: 16px;
+}
+
+.portfolio-section-head-fixados {
+  margin-top: 12px;
+}
+
+.portfolio-section-head-projetos {
+  margin-top: 32px;
+}
+
+.portfolio-section-title {
+  margin-left: 4px;
+}
+
+@media (min-width: 768px) {
+  .portfolio-section-head-fixados {
+    margin-top: -20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-section-title {
+    margin-left: 0;
+  }
+}
