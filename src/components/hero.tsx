@@ -9,7 +9,7 @@ type Props = {
 
 export const Hero = ({ name, prof, description }: Props) => {
     return (
-        <main className=" mt-60 flex items-center px-2 h-[460px] bg-[url(/imagens/landm.png)] md:h-[500px] md:m-0 md:px-0 md:bg-[url(/imagens/land.jpg)]  lg:bg-[url(/imagens/landll.jpg)] bg-cover bg-center">
+        <main className=" mt-60 flex items-center px-2 h-[460px] bg-[url(/imagens/landm.webp)] md:h-[500px] md:m-0 md:px-0 md:bg-[url(/imagens/land.webp)]  lg:bg-[url(/imagens/landll.webp)] bg-cover bg-center">
             <div className=" max-w-6xl mx-auto -mt-[648px] p-3 rounded-3xl md:shadow-lg md:p-10 md:m-0 md:ml-20 lg:ml-44 md:bg-[#25262a] ">
                 <h2 className="text-2xl font-bold mb-2 text-[#798189]">
                     Olá, me chamo  
@@ -20,7 +20,7 @@ export const Hero = ({ name, prof, description }: Props) => {
                 <h3 className="text-1xl mb-3 font-bold text-[#dfdfe4]">
                     Sobre mim
                 </h3>
-                <p className="mb-4 text-[#798189] text-sm">
+                <p className="mb-4 text-[#a7adb8] text-sm">
                     {prof}
                     <br />
                     {description}
@@ -32,16 +32,19 @@ export const Hero = ({ name, prof, description }: Props) => {
                     <Social 
                         url="https://www.instagram.com/idhelsi/"
                         icon={faInstagram}
+                        label="Instagram de Douglas"
                     />
 
                     <Social 
                         url="https://www.linkedin.com/in/douglas-peltier"
                         icon={faLinkedin}
+                        label="LinkedIn de Douglas"
                     />
 
                     <Social 
                         url="https://github.com/idhelsi"
                         icon={faGithub}
+                        label="GitHub de Douglas"
                     />
                 </div>
             </div>

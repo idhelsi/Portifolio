@@ -18,6 +18,7 @@ export const projetosFallback = [
     "name": "Portifolio",
     "description": "Portfólio pessoal com Next.js, TypeScript e Tailwind CSS",
     "html_url": "https://github.com/idhelsi/Portifolio",
+    "homepage": "https://helsi-d.vercel.app",
     "language": "TypeScript"
   },
   {
@@ -151,6 +152,7 @@ export const projetosFallback = [
     "name": "Loja-giga-tech",
     "description": "Loja virtual com catálogo, busca, carrinho e checkout pelo WhatsApp",
     "html_url": "https://github.com/idhelsi/Loja-giga-tech",
+    "homepage": "https://gigaatech.vercel.app",
     "language": "CSS"
   },
   {

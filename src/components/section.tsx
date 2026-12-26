@@ -1,27 +1,30 @@
-import { api } from "@/utils/api";
-import { CardItem } from "./card-item"
-import { FixedCardItem } from "./fixed-card-item"
-import { useState } from "react";
+import { ProjectCards } from "./project-cards";
+import type { Projeto } from "@/utils/projetos-logic.mjs";
 
-export const Section = () => {
+export const Section = ({
+  fixados,
+  projetos,
+}: {
+  fixados: Projeto[];
+  projetos: Projeto[];
+}) => (
+  <section className="mx-auto max-w-6xl">
+    <div className="mt-3 md:-mt-5">
+      <h3 className="mb-4 ml-3 text-2xl font-bold text-[#dfdfe4] lg:ml-0 lg:inline-block lg:border-b-2 lg:border-[#798189]">
+        Fixados
+      </h3>
+      <div className="grid grid-cols-1 gap-6 px-2 md:grid-cols-2 lg:grid-cols-3 lg:px-0">
+        <ProjectCards projetos={fixados} />
+      </div>
+    </div>
 
-    return (
-        <>
-        <section className="max-w-6xl mx-auto">
-            <div className="mt-3 md:-mt-5 ">
-                <h3 className="ml-3 text-2xl text-[#dfdfe4] font-bold mb-4 lg:ml-0 lg:border-b-2 lg:inline-block lg:border-[#798189]">Fixados</h3>
-                <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-2 lg:px-0">
-                    <FixedCardItem />
-                </div>
-            </div>
-
-            <div className="mt-8 ">
-                <h3 className="ml-3 text-2xl text-[#dfdfe4] font-bold mb-4 lg:ml-0 lg:border-b-2 lg:inline-block lg:border-[#798189]">Projetos</h3>
-                <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-2 lg:px-0">
-                    <CardItem />
-                </div>
-            </div>
-        </section>
-        </>
-    )
-}
+    <div className="mt-8">
+      <h3 className="mb-4 ml-3 text-2xl font-bold text-[#dfdfe4] lg:ml-0 lg:inline-block lg:border-b-2 lg:border-[#798189]">
+        Projetos
+      </h3>
+      <div className="grid grid-cols-1 gap-6 px-2 md:grid-cols-2 lg:grid-cols-3 lg:px-0">
+        <ProjectCards projetos={projetos} />
+      </div>
+    </div>
+  </section>
+);

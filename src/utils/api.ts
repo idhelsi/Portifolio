@@ -1,44 +1,30 @@
-import { fixados } from "@/components/fixed-card-item";
 import { projetoLinguagens } from "@/data/projetoslinguagens";
 import { projetosFallback } from "@/data/projetosfallback";
-import axios from "axios";
+import { separarProjetos, type Projeto } from "./projetos-logic.mjs";
 
-const request = axios.create({
-    baseURL: "https://api.github.com/users/idhelsi"
-})
+export type { Projeto };
 
-const addLanguages = (repos: any[]) => repos.map((repo) => ({
-    ...repo,
-    languages: projetoLinguagens[repo.name.toLowerCase()]?.length
-        ? projetoLinguagens[repo.name.toLowerCase()]
-        : repo.language ? [repo.language] : [],
-}));
-
-export const api = {
-    getProjetos: async () => {
-        try {
-            const req = await request('/repos?sort=created&direction=desc');
-            return addLanguages(req.data.filter((repo: any) => 
-                !fixados.includes(repo.name.toLowerCase())
-            ));
-        } catch {
-            return addLanguages(projetosFallback.filter((repo: any) => 
-                !fixados.includes(repo.name.toLowerCase())
-            ));
-        }
-    },
-    
-    getProjetosFixados: async () => {
-        const ordenar = (repos: any[]) => addLanguages(repos
-            .filter((repo: any) => fixados.includes(repo.name.toLowerCase()))
-            .sort((a: any, b: any) =>
-                fixados.indexOf(a.name.toLowerCase()) - fixados.indexOf(b.name.toLowerCase())
-            ));
-        try {
-            const res = await request.get("/repos?sort=created&direction=desc");
-            return ordenar(res.data);
-        } catch {
-            return ordenar(projetosFallback);
-        }
-    },
+// Uma única chamada ao GitHub, no servidor, com cache de 1 hora (ISR).
+// Se a API falhar ou limitar, usa o fallback local — nunca tela vazia.
+export async function getProjetos(): Promise<{
+  fixados: Projeto[];
+  projetos: Projeto[];
+}> {
+  try {
+    const res = await fetch(
+      "https://api.github.com/users/idhelsi/repos?sort=created&direction=desc&per_page=100",
+      {
+        headers: { Accept: "application/vnd.github+json" },
+        next: { revalidate: 3600 },
+      },
+    );
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const repos = await res.json();
+    if (!Array.isArray(repos) || repos.length === 0) {
+      throw new Error("GitHub API sem repositórios");
+    }
+    return separarProjetos(repos, projetoLinguagens);
+  } catch {
+    return separarProjetos(projetosFallback, projetoLinguagens);
+  }
 }
