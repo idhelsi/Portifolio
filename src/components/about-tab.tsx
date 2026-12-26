@@ -54,7 +54,8 @@ export const AboutTab = () => (
     </p>
 
     <div className="mt-6 flex flex-wrap gap-3">
-      <a className="rounded-full bg-[#dfdfe4] px-5 py-2 font-bold text-[#17161b]" href="https://wa.me/5595981205401" target="_blank" rel="noreferrer">WhatsApp</a>
+      <a className="rounded-full bg-[#dfdfe4] px-5 py-2 font-bold text-[#17161b]" href="/curriculo-douglas-frontend.pdf" download="curriculo-douglas-frontend.pdf">Baixar currículo</a>
+      <a className="rounded-full border border-[#798189] px-5 py-2 font-bold text-[#dfdfe4]" href="https://wa.me/5595981205401" target="_blank" rel="noreferrer">WhatsApp</a>
       <a className="rounded-full border border-[#798189] px-5 py-2 font-bold text-[#dfdfe4]" href="mailto:helsi_@hotmail.com">E-mail</a>
       <a className="rounded-full border border-[#798189] px-5 py-2 font-bold text-[#dfdfe4]" href="https://www.linkedin.com/in/douglas-peltier/" target="_blank" rel="noreferrer">LinkedIn</a>
       <a className="rounded-full border border-[#798189] px-5 py-2 font-bold text-[#dfdfe4]" href="https://github.com/idhelsi" target="_blank" rel="noreferrer">GitHub</a>
