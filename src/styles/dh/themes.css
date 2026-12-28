@@ -1,0 +1,26 @@
+/* dh- temas por casa — decisão tribunal 2026-12-28: 5 oficiais (1 atual + 4 novas), índigo/petróleo reservas, teto 7. Só tokens de cor. */
+.dh-theme-apetiz {
+ --dh-color-primary:#c2410c; --dh-color-primary-hover:#9a3412; --dh-color-primary-soft:#ffedd5; --dh-color-on-primary:#ffffff;
+ --dh-color-text:#1c1917; --dh-color-text-muted:#6b6259; --dh-color-bg:#ffffff; --dh-color-bg-soft:#faf6f1; --dh-color-border:#e7ded4;
+ --dh-focus-ring:0 0 0 3px #ffedd5;
+}
+.dh-theme-portfolio {
+ --dh-color-primary:#ffcc00; --dh-color-primary-hover:#e6b800; --dh-color-primary-soft:#3a3200; --dh-color-on-primary:#17161b;
+ --dh-color-text:#dfdfe4; --dh-color-text-muted:#a7adb8; --dh-color-bg:#17161b; --dh-color-bg-soft:#25262a; --dh-color-border:#3a3b40;
+ --dh-focus-ring:0 0 0 3px #3a3200;
+}
+.dh-theme-blackhawk {
+ --dh-color-primary:#0b4fd8; --dh-color-primary-hover:#093fae; --dh-color-primary-soft:#12294d; --dh-color-on-primary:#ffffff;
+ --dh-color-text:#eaf1ff; --dh-color-text-muted:#a9bcd9; --dh-color-bg:#0d1526; --dh-color-bg-soft:#16213a; --dh-color-border:#2a3a5c;
+ --dh-focus-ring:0 0 0 3px #12294d;
+}
+.dh-theme-giga {
+ --dh-color-primary:#06ed9d; --dh-color-primary-hover:#05c984; --dh-color-primary-soft:#0a2e1f; --dh-color-on-primary:#080a09;
+ --dh-color-text:#eafff5; --dh-color-text-muted:#a7c4b5; --dh-color-bg:#080a09; --dh-color-bg-soft:#101613; --dh-color-border:#24352c;
+ --dh-focus-ring:0 0 0 3px #0a2e1f;
+}
+.dh-theme-wowed {
+ --dh-color-primary:#c9a44e; --dh-color-primary-hover:#b08d3e; --dh-color-primary-soft:#2a2410; --dh-color-on-primary:#0b122a;
+ --dh-color-text:#f5ecd7; --dh-color-text-muted:#c9bfa5; --dh-color-bg:#0b122a; --dh-color-bg-soft:#161e3a; --dh-color-border:#333a5c;
+ --dh-focus-ring:0 0 0 3px #2a2410;
+}
