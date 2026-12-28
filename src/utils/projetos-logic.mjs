@@ -14,7 +14,7 @@
 export const fixados = [
   "projeto-pizza",
   "whatsapp-clone",
-  "portifolio",
+  "loja-giga-tech",
   "clone-twitter-frontend",
   "expense-tracker",
   "briefing-marca",

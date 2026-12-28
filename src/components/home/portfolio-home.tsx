@@ -506,8 +506,8 @@ export const PortfolioHome = ({
                   </span>
                 </div>
                 <Image
-                  src="/projimg/portifolio-1.webp"
-                  alt="Screenshot do Portifolio, site pessoal com Next.js e TypeScript no layout atual"
+                  src="/imagens/foto-sem-pontinhos-brancos.webp"
+                  alt="Foto de Douglas Peltier, site pessoal com Next.js e TypeScript no layout atual"
                   width={800}
                   height={450}
                   sizes="(max-width: 991px) 100vw, 640px"

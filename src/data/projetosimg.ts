@@ -2,7 +2,7 @@ export const projetoImagens: { [key: string]: string[] } = {
     "awax-clone": ["/projimg/awax-1.webp", "/projimg/awax-2.webp", "/projimg/awax-3.webp", "/projimg/awax-4.webp", "/projimg/awax-5.webp", "/projimg/awax-6.webp", "/projimg/awax-7.webp"],
     "briefing-marca": ["/projimg/bmar-1.webp", "/projimg/bmar-2.webp"],
     "canvas-checkbox": ["/projimg/canvas-1.webp"],
-    "clone-twitter-frontend": ["/projimg/tweet-1.webp", "/projimg/tweet-2.webp", "/projimg/tweet-3.webp", "/projimg/tweet-4.webp"],
+    "clone-twitter-frontend": ["/projimg/tweet-3.webp", "/projimg/tweet-4.webp", "/projimg/tweet-1.webp", "/projimg/tweet-2.webp"],
     "e-commerce": ["/projimg/ecome-1.webp", "/projimg/ecome-2.webp"],
     "expense-tracker": ["/projimg/expense-1.webp"],
     "faced": ["/projimg/fd-1.webp", "/projimg/fd-2.webp", "/projimg/fd-3.webp", "/projimg/fd-4.webp"],
@@ -16,7 +16,7 @@ export const projetoImagens: { [key: string]: string[] } = {
     "pnamoro": ["/projimg/pn-1.webp", "/projimg/pn-2.webp", "/projimg/pn-3.webp", "/projimg/pn-4.webp", "/projimg/pn-5.webp", "/projimg/pn-6.webp", "/projimg/pn-7.webp"],
     "starbuck": ["/projimg/starb-1.webp", "/projimg/starb-2.webp", "/projimg/starb-3.webp", "/projimg/starb-4.webp", "/projimg/starb-5.webp", "/projimg/starb-6.webp"],
     "iphone-13-clone": ["/projimg/ipo-1.webp", "/projimg/ipo-2.webp", "/projimg/ipo-3.webp", "/projimg/ipo-4.webp", "/projimg/ipo-5.webp"],
-    "whatsapp-clone": ["/projimg/wpp-1.webp", "/projimg/wpp-2.webp", "/projimg/wpp-3.webp", "/projimg/wpp-4.webp", "/projimg/wpp-5.webp"],
+    "whatsapp-clone": ["/projimg/wpp-4.webp", "/projimg/wpp-3.webp", "/projimg/wpp-5.webp"],
     "temperatura-via-cep": ["/projimg/lt-1.webp", "/projimg/lt-2.webp"],
     "quiz": ["/projimg/quiz-1.webp", "/projimg/quiz-2.webp", "/projimg/quiz-3.webp"],
     "react-calc-imc": ["/projimg/cimc-1.webp", "/projimg/cimc-2.webp", "/projimg/cimc-3.webp"],
@@ -26,6 +26,5 @@ export const projetoImagens: { [key: string]: string[] } = {
     /* Screenshot fonte (piza-1.webp) tem "undefined" gravado sob cada
        pizza; exibimos ilustração geométrica dh- identificada como tal. */
     "projeto-pizza": ["/projimg/piza-ilustracao.webp"],
-    "portifolio": ["/projimg/portifolio-1.webp"],
-    
-  };
+    "portifolio": ["/imagens/foto-sem-pontinhos-brancos.webp"],
+};
