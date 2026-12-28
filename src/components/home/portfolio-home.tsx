@@ -149,7 +149,7 @@ const gruposSkills = [
       "Tailwind CSS",
     ],
   },
-  { titulo: "Plataformas e back-end", itens: ["Liferay", "PHP"] },
+  { titulo: "Plataformas e back-end", itens: ["Liferay", "PHP", "Node", "Docker"] },
   {
     titulo: "Método de trabalho",
     itens: [
@@ -246,8 +246,7 @@ export const PortfolioHome = ({
                     "Next.js",
                     "Liferay",
                     "Tailwind",
-                    "PHP",
-                  ].map((badge) => (
+                    "PHP", "Node", "Docker"].map((badge) => (
                     <li key={badge} className="dh-badge">
                       {badge}
                     </li>
@@ -292,7 +291,7 @@ export const PortfolioHome = ({
               <figure className="dh-hero-photo">
                 <div className="dh-hero-photo-frame">
                   <Image
-                    src="/imagens/landm-hero-final.webp"
+                    src="/imagens/foto-sem-pontinhos-brancos.webp"
                     alt="Foto de Douglas Peltier"
                     width={837}
                     height={906}
