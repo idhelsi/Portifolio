@@ -13,7 +13,7 @@
 // aprovada e anexa as linguagens reais de cada projeto.
 export const fixados = [
   "projeto-pizza",
-  "loja-giga-tech",
+  "whatsapp-clone",
   "portifolio",
   "clone-twitter-frontend",
   "expense-tracker",
