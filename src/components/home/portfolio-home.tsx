@@ -292,11 +292,12 @@ export const PortfolioHome = ({
               <figure className="dh-hero-photo">
                 <div className="dh-hero-photo-frame">
                   <Image
-                    src="/imagens/landm.webp"
+                    src="/imagens/landm-hero-final.webp"
                     alt="Foto de Douglas Peltier"
                     width={837}
                     height={906}
                     priority
+                    quality={95}
                     sizes="(max-width: 991px) 420px, 480px"
                   />
                 </div>
@@ -351,14 +352,16 @@ export const PortfolioHome = ({
                   return (
                     <li key={projeto.id} className="dh-fix-item dh-reveal">
                       {imagem ? (
-                        <Image
-                          className="dh-fix-img"
-                          src={imagem}
-                          alt={altDaImagem(projeto)}
-                          width={800}
-                          height={450}
-                          sizes="(max-width: 991px) 100vw, 1px"
-                        />
+                        <span className="dh-fix-media">
+                          <Image
+                            className="dh-fix-img"
+                            src={imagem}
+                            alt={altDaImagem(projeto)}
+                            width={800}
+                            height={450}
+                            sizes="(max-width: 991px) 100vw, 1px"
+                          />
+                        </span>
                       ) : null}
                       <span className="dh-fix-num">
                         {String(indice + 1).padStart(2, "0")} /{" "}

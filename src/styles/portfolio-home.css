@@ -392,16 +392,19 @@ html { scroll-behavior: smooth; }
 .dh-home .dh-hero-photo-frame {
   position: relative;
   overflow: hidden;
+  padding: 12px;
   border-radius: var(--dh-radius);
   border: 1px solid var(--dh-border);
   background: var(--dh-surface);
 }
 .dh-home .dh-hero-photo img {
+  display: block;
+  border-radius: calc(var(--dh-radius) - 6px);
   width: 100%;
   height: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 837 / 906;
   object-fit: cover;
-  /* enquadramento anterior aprovado: cabeça inteira com respiro no topo */
+  /* proporção natural da foto: cabeça inteira, sem corte nem zoom */
   object-position: center 0%;
 }
 .dh-home .dh-hero-photo figcaption {
@@ -414,7 +417,7 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 991px) {
   .dh-home .dh-hero-photo { max-width: 420px; }
-  .dh-home .dh-hero-photo img { aspect-ratio: 4 / 5; }
+  .dh-home .dh-hero-photo img { aspect-ratio: 837 / 906; }
 }
 
 /* Moldura de navegador desenhada em CSS + glow terracota */
@@ -482,7 +485,7 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-fix-list { margin: 0; padding: 0; list-style: none; }
 .dh-home .dh-fix-item {
-  padding: 36px 0;
+  padding: 36px 0 36px 16px;
   border-top: 1px solid var(--dh-border);
 }
 .dh-home .dh-fix-item:last-child { border-bottom: 1px solid var(--dh-border); }
@@ -512,14 +515,24 @@ html { scroll-behavior: smooth; }
 .dh-home .dh-fix-desc { margin: 0 0 18px 0; font-size: 17px; color: var(--dh-text-muted); max-width: 560px; }
 .dh-home .dh-fix-item .dh-chips { margin-bottom: 20px; }
 .dh-home .dh-fix-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.dh-home .dh-fix-img {
-  width: 100%;
+/* Moldura que contém a imagem: o parallax amplia a img (scale)
+   por dentro e o recorte acontece aqui — nunca vaza do card. */
+.dh-home .dh-fix-media {
+  display: block;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top center;
   border: 1px solid var(--dh-border);
   border-radius: var(--dh-radius-sm);
   margin-bottom: 24px;
+  background: var(--dh-surface);
+}
+.dh-home .dh-fix-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
   background: var(--dh-surface);
 }
 .dh-home .dh-fix-item.is-active .dh-fix-name { color: var(--dh-primary-on-dark); }
@@ -533,7 +546,7 @@ html { scroll-behavior: smooth; }
     justify-content: center;
     padding: 44px 16px 44px 30px;
   }
-  .dh-home .dh-fix-img { display: none; }
+  .dh-home .dh-fix-media { display: none; }
   /* Sem suporte a scroll-driven nem JS: painel vira pilha estática
      com as 6 screenshots visíveis — nada some. */
   .dh-home .dh-panel { display: block; }
@@ -544,7 +557,7 @@ html { scroll-behavior: smooth; }
     overflow: hidden;
     box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
   }
-  .dh-home .dh-panel-shot { position: relative; }
+  .dh-home .dh-panel-shot { position: relative; overflow: hidden; }
   .dh-home .dh-panel-shot img {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -1087,11 +1100,6 @@ html { scroll-behavior: smooth; }
    opacity: sem custo de layout, performance preservada. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    .dh-home .dh-hero-photo img {
-      animation: dh-hero-photo-drift 1ms linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 800px;
-    }
     .dh-home .dh-hero-text {
       animation: dh-hero-text-drift 1ms linear both;
       animation-timeline: scroll(root block);
@@ -1129,11 +1137,6 @@ html { scroll-behavior: smooth; }
       }
     }
   }
-}
-@keyframes dh-hero-photo-drift {
-  /* sem zoom: scale cortava a cabeça; só deslocamento leve da moldura */
-  from { transform: translateY(-10px); }
-  to { transform: translateY(10px); }
 }
 @keyframes dh-hero-text-drift {
   from { transform: translateY(0px); }
@@ -1202,7 +1205,7 @@ html { scroll-behavior: smooth; }
   .dh-home .dh-fix-item, .dh-home .dh-fix-item .dh-fix-name, .dh-home .dh-mockup-wrap { animation: none; opacity: 1; transform: none; box-shadow: none; }
   .dh-home .dh-progress { display: none; }
   .dh-home .dh-panel { display: none; }
-  .dh-home .dh-fix-img { display: block; }
+  .dh-home .dh-fix-media { display: block; }
   .dh-home .dh-hero { padding-top: 48px; }
 }
 
