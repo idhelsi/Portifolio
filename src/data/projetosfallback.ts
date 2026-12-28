@@ -156,13 +156,6 @@ export const projetosFallback = [
     "language": "CSS"
   },
   {
-    "id": 868695098,
-    "name": "Pnamoro",
-    "description": "Página interativa para um divertido pedido de namoro.",
-    "html_url": "https://github.com/idhelsi/Pnamoro",
-    "language": "HTML"
-  },
-  {
     "id": 861443303,
     "name": "Temperatura-via-cep",
     "description": "Consulta de temperatura atual pelo CEP fornecido.",
