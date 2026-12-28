@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 // Metadata padrão para o site
 export const metadata: Metadata = {
   metadataBase: new URL("https://helsi-d.vercel.app"),
-  title: "Douglas Peltier",
+  title: "Douglas Peltier — Desenvolvedor Front-End",
   description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
   icons: {
     icon: "/imagens/favico.png",
   },
   openGraph: {
-    title: "Douglas Peltier",
+    title: "Douglas Peltier — Desenvolvedor Front-End",
     description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
     url: "https://helsi-d.vercel.app", 
     siteName: "Douglas Peltier",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Douglas Peltier",
+    title: "Douglas Peltier — Desenvolvedor Front-End",
     description: "Portfólio de Douglas Peltier, desenvolvedor front-end com React, TypeScript e Liferay.",
     images: ["/imagens/og.jpg"],
   },

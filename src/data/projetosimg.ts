@@ -23,7 +23,9 @@ export const projetoImagens: { [key: string]: string[] } = {
     "react-memoria": ["/projimg/rmemo-1.webp", "/projimg/rmemo-2.webp"],
     "multform": ["/projimg/mform-1.webp", "/projimg/mform-2.webp", "/projimg/mform-3.webp"],
     "rpg": ["/projimg/rpg-1.webp"],
-    "projeto-pizza": ["/projimg/piza-1.webp"],
+    /* Screenshot fonte (piza-1.webp) tem "undefined" gravado sob cada
+       pizza; exibimos ilustração geométrica dh- identificada como tal. */
+    "projeto-pizza": ["/projimg/piza-ilustracao.webp"],
     "portifolio": ["/projimg/portifolio-1.webp"],
     
   };

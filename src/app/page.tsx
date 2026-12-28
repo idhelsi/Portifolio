@@ -1,20 +1,36 @@
-import { Hero } from "@/components/hero";
-import { Footer } from "@/components/footer";
-import { PortfolioTabs } from "@/components/portfolio-tabs";
+import { PortfolioHome } from "@/components/home/portfolio-home";
+import { projetosFallback } from "@/data/projetosfallback";
 import { getProjetos } from "@/utils/api";
+import type { Projeto } from "@/utils/projetos-logic.mjs";
+
+/* Vitrine curada: só os projetos aprovados no fallback entram na página
+   (28 = 6 fixados + 22), com descrição/homepage do snapshot aprovado.
+   Repositório novo no GitHub não aparece sozinho; para incluir ou
+   atualizar um texto, editar projetosfallback.ts. Isso mantém fora da
+   página projetos internos e lojas de clientes. */
+const vitrine = new Map(
+  projetosFallback.map((projeto) => [projeto.name.toLowerCase(), projeto]),
+);
+
+const curar = (projetos: Projeto[]) =>
+  projetos
+    .filter((projeto) => vitrine.has(projeto.name.toLowerCase()))
+    .map((projeto) => {
+      const aprovado = vitrine.get(projeto.name.toLowerCase());
+      return {
+        ...projeto,
+        description: aprovado?.description ?? projeto.description,
+        homepage:
+          aprovado && "homepage" in aprovado
+            ? (aprovado.homepage as string)
+            : null,
+      };
+    });
 
 const Page = async () => {
   const { fixados, projetos } = await getProjetos();
   return (
-    <div className="dh-theme-portfolio min-h-screen w-full overflow-hidden">
-      <Hero
-        name=" Douglas"
-        prof="Desenvolvedor Front-End | React, TypeScript e Liferay"
-        description="Trabalho com React, TypeScript, Next.js, JavaScript, HTML, CSS, Tailwind CSS, Liferay e PHP."
-      />
-      <PortfolioTabs fixados={fixados} projetos={projetos} />
-      <Footer />
-    </div>
+    <PortfolioHome fixados={curar(fixados)} projetos={curar(projetos)} />
   );
 };
 
