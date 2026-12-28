@@ -381,10 +381,10 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-social-row a:hover { color: var(--dh-primary-on-dark); }
 .dh-home .dh-hero-photo { position: relative; margin: 0; }
-.dh-home .dh-hero-photo::before {
+.dh-home .dh-hero-photo-frame::after {
   content: "";
   position: absolute;
-  inset: 20px -20px -20px 20px;
+  inset: 0px;
   border: 1px solid var(--dh-primary);
   border-radius: var(--dh-radius);
   pointer-events: none;
@@ -401,13 +401,11 @@ html { scroll-behavior: smooth; }
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 18%;
-  transform: scale(1.04);
 }
 .dh-home .dh-hero-photo figcaption {
   position: relative;
-  margin-top: 30px;
-  /* alinhada à borda deslocada da moldura (20px), sem texto sobre ela */
-  padding-left: 20px;
+  margin-top: 12px;
+  padding-left: 2px;
   font-family: var(--dh-font-mono);
   font-size: 13px;
   color: var(--dh-text-muted);
@@ -754,6 +752,8 @@ html { scroll-behavior: smooth; }
   overflow: hidden;
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
+.dh-home .dh-card:hover .dh-card-img,
+.dh-home .dh-card:focus-within .dh-card-img { transform: scale(1.04); }
 .dh-home .dh-card:hover {
   border-color: var(--dh-primary);
   box-shadow: 0 16px 48px rgb(194 65 12 / 0.30);
@@ -761,6 +761,7 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-card-img {
   width: 100%;
+  transition: transform 450ms ease;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top center;
@@ -1025,34 +1026,131 @@ html { scroll-behavior: smooth; }
 @media (min-width: 640px) { .dh-home .dh-wordmark { font-size: 58px; } }
 @media (min-width: 992px) { .dh-home .dh-wordmark { font-size: 84px; letter-spacing: -3px; } }
 
-/* ---------- Reveal discreto, UMA VEZ só (spec §3.5) ----------
+/* ---------- Reveal perceptível, UMA VEZ só (spec §3.5) ----------
    Scroll-driven view() é scrub: apaga de novo ao rolar de volta,
    por isso o reveal é travado por IntersectionObserver no app.js
    (revelou, nunca mais some). Sem JS, nada é escondido: o conteúdo
-   nasce visível, sem animação. Cards só fade (preserva o escalonamento
-   da 2ª coluna); demais, fade + subida de 24px. */
+   nasce visível, sem animação. Fade + subida de 36px (cards com
+   leve escala) em 750ms, com atraso em cascata definido pelo JS
+   (--dh-reveal-delay): no mobile o movimento precisa ser visto
+   durante a rolagem, não só um fade. */
 .dh-reveal-js .dh-home .dh-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  transform: translateY(36px);
+  transition: opacity 750ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--dh-reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 .dh-reveal-js .dh-home .dh-card.dh-reveal {
-  transform: none;
-  transition: opacity 600ms ease, border-color 180ms ease,
-    box-shadow 180ms ease, transform 180ms ease;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 750ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 180ms ease, box-shadow 180ms ease;
+  transition-delay: var(--dh-reveal-delay, 0ms), var(--dh-reveal-delay, 0ms), 0ms, 0ms;
 }
 .dh-reveal-js .dh-home .dh-reveal.is-revealed {
   opacity: 1;
   transform: translateY(0px);
 }
 .dh-reveal-js .dh-home .dh-card.dh-reveal.is-revealed { transform: none; }
+.dh-reveal-js .dh-home .dh-card.dh-reveal .dh-card-img { transform: scale(1.08); transition: transform 750ms cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--dh-reveal-delay, 0ms); }
+.dh-reveal-js .dh-home .dh-card.dh-reveal.is-revealed .dh-card-img { transform: scale(1); }
+.dh-reveal-js .dh-home .dh-card.dh-reveal.is-revealed:hover .dh-card-img,
+.dh-reveal-js .dh-home .dh-card.dh-reveal.is-revealed:focus-within .dh-card-img { transform: scale(1.04); }
 @media (min-width: 768px) {
+  .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal {
+    transform: translateY(96px) scale(0.98);
+  }
   .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal.is-revealed {
     transform: translateY(56px);
   }
   .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal.is-revealed:hover {
     transform: translateY(52px);
   }
+}
+
+@media (min-width: 992px) {
+  .dh-reveal-js .dh-home .dh-fix-item.dh-reveal {
+    opacity: 1; transform: none; transition: none; will-change: auto;
+  }
+}
+
+
+/* ---------- Camada de scroll presente (desktop + mobile) ----------
+   Base = mecânica de scroll (painel/lista/reveals respondendo à
+   rolagem), visual próprio dh-. Tudo scrub por animation-timeline
+   onde há suporte (Chrome/Android/desktop); sem suporte, o reveal
+   travado por IntersectionObserver continua valendo. Só transform/
+   opacity: sem custo de layout, performance preservada. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .dh-home .dh-hero-photo img {
+      animation: dh-hero-photo-drift 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 800px;
+    }
+    .dh-home .dh-hero-text {
+      animation: dh-hero-text-drift 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 700px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .dh-home .dh-section-head::after {
+      animation: dh-ghost-drift 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .dh-home .dh-card-img, .dh-home .dh-fix-img {
+      animation: dh-img-parallax 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .dh-home .dh-phase-num {
+      animation: dh-phase-pop 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .dh-home .dh-wordmark {
+      animation: dh-wordmark-drift 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    /* lista de fixados responde ao scroll também no mobile:
+       item em leitura desliza e acende a barra (scrub) */
+    @media (max-width: 991px) {
+      .dh-home .dh-fix-item {
+        animation: dh-fix-light 1ms linear both;
+        animation-timeline: view();
+        animation-range: cover 22% cover 78%;
+      }
+    }
+  }
+}
+@keyframes dh-hero-photo-drift {
+  from { transform: translateY(-20px) scale(1.14); }
+  to { transform: translateY(20px) scale(1.14); }
+}
+@keyframes dh-hero-text-drift {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-28px); }
+}
+@keyframes dh-ghost-drift {
+  from { transform: translateX(36px); }
+  to { transform: translateX(-36px); }
+}
+@keyframes dh-img-parallax {
+  from { transform: translateY(-12px) scale(1.12); }
+  to { transform: translateY(12px) scale(1.12); }
+}
+@keyframes dh-phase-pop {
+  from { transform: scale(0.6); opacity: 0.25; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dh-wordmark-drift {
+  from { transform: translateX(48px); }
+  to { transform: translateX(0px); }
 }
 
 /* ---------- Movimento reduzido: tudo estático e legível ---------- */
@@ -1063,8 +1161,10 @@ html { scroll-behavior: smooth; }
   }
   .dh-home .dh-fix-item, .dh-home .dh-fix-item .dh-fix-name, .dh-home .dh-mockup-wrap { animation: none; opacity: 1; transform: none; box-shadow: none; }
   .dh-home .dh-progress { display: none; }
-  .dh-home .dh-btn, .dh-home .dh-card, .dh-home .dh-phase, .dh-panel-js .dh-home .dh-panel-shot img, .dh-panel-js .dh-home .dh-fix-item { transition: none; }
+  .dh-home .dh-hero-photo img, .dh-home .dh-hero-text, .dh-home .dh-section-head::after, .dh-home .dh-card-img, .dh-home .dh-fix-img, .dh-home .dh-phase-num, .dh-home .dh-wordmark { animation: none; transform: none; }
+  .dh-home .dh-btn, .dh-home .dh-card, .dh-home .dh-card-img, .dh-home .dh-phase, .dh-panel-js .dh-home .dh-panel-shot img, .dh-panel-js .dh-home .dh-fix-item { transition: none; }
   .dh-home .dh-btn:hover, .dh-home .dh-card:hover, .dh-home .dh-phase:hover { transform: none; }
+  .dh-home .dh-card:hover .dh-card-img, .dh-home .dh-card:focus-within .dh-card-img, .dh-reveal-js .dh-home .dh-card.dh-reveal .dh-card-img { transform: none; }
   @media (min-width: 768px) {
     /* card par parado no hover: mantém o escalonamento, sem mover */
     .dh-home .dh-card:nth-child(even), .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal { transform: translateY(56px); }
