@@ -14,12 +14,12 @@ const repo = (name, extra = {}) => ({
 test("fixados saem na ordem aprovada, fora da lista geral", () => {
   const repos = [
     repo("Briefing-Marca"), repo("outro"), repo("projeto-pizza"),
-    repo("Portifolio"), repo("Loja-giga-tech"),
+    repo("Portifolio"), repo("Loja-giga-tech"), repo("whatsapp-clone"),
     repo("clone-twitter-frontend"), repo("expense-tracker"),
   ];
   const { fixados: f, projetos } = separarProjetos(repos, {});
   assert.deepEqual(f.map((r) => r.name.toLowerCase()), fixados);
-  assert.deepEqual(projetos.map((r) => r.name), ["outro"]);
+  assert.deepEqual(projetos.map((r) => r.name), ["outro", "Loja-giga-tech"]);
 });
 
 test("linguagens reais vencem a linguagem única do GitHub", () => {

@@ -4,7 +4,7 @@ import { getProjetos } from "@/utils/api";
 import type { Projeto } from "@/utils/projetos-logic.mjs";
 
 /* Vitrine curada: só os projetos aprovados no fallback entram na página
-   (28 = 6 fixados + 22), com descrição/homepage do snapshot aprovado.
+   (27 = 6 fixados + 21), com descrição/homepage do snapshot aprovado.
    Repositório novo no GitHub não aparece sozinho; para incluir ou
    atualizar um texto, editar projetosfallback.ts. Isso mantém fora da
    página projetos internos e lojas de clientes. */
