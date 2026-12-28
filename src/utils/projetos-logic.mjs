@@ -47,7 +47,9 @@ export function separarProjetos(repos, linguagensPorProjeto) {
         fixados.indexOf(b.name.toLowerCase()),
     );
   const demais = comLinguagens.filter(
-    (repo) => !fixados.includes(repo.name.toLowerCase()),
+    (repo) =>
+      !fixados.includes(repo.name.toLowerCase()) &&
+      repo.name.toLowerCase() !== "portifolio",
   );
 
   return { fixados: fixadosOrdenados, projetos: demais };

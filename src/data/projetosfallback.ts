@@ -14,14 +14,6 @@ export const projetosFallback = [
     "language": "JavaScript"
   },
   {
-    "id": 964318556,
-    "name": "Portifolio",
-    "description": "Portfólio pessoal com Next.js, TypeScript e Tailwind CSS",
-    "html_url": "https://github.com/idhelsi/Portifolio",
-    "homepage": "https://helsi-d.vercel.app",
-    "language": "TypeScript"
-  },
-  {
     "id": 962074358,
     "name": "clone-twitter-frontend",
     "description": "Front-end simulado do Twitter para busca de tweets.",

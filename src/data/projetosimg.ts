@@ -26,5 +26,4 @@ export const projetoImagens: { [key: string]: string[] } = {
     /* Screenshot fonte (piza-1.webp) tem "undefined" gravado sob cada
        pizza; exibimos ilustração geométrica dh- identificada como tal. */
     "projeto-pizza": ["/projimg/piza-ilustracao.webp"],
-    "portifolio": ["/imagens/foto-sem-pontinhos-brancos.webp"],
 };
