@@ -57,13 +57,6 @@ export const projetosFallback = [
     "language": "TypeScript"
   },
   {
-    "id": 954816149,
-    "name": "teste-backend-v3",
-    "description": "Teste V3 para a vaga de desenvolvedor Backend.",
-    "html_url": "https://github.com/idhelsi/teste-backend-v3",
-    "language": "C#"
-  },
-  {
     "id": 946145069,
     "name": "Starbuck",
     "description": "Site responsivo da Starbucks, destacando sua identidade.",
@@ -175,13 +168,6 @@ export const projetosFallback = [
     "description": "Jogo da velha em HTML, CSS e JavaScript interativo.",
     "html_url": "https://github.com/idhelsi/Jogo-da-velha",
     "language": "JavaScript"
-  },
-  {
-    "id": 701067217,
-    "name": "idhelsi",
-    "description": null,
-    "html_url": "https://github.com/idhelsi/idhelsi",
-    "language": null
   },
   {
     "id": 697067381,
