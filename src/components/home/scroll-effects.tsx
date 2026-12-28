@@ -25,21 +25,31 @@ export const ScrollEffects = () => {
       document.documentElement.classList.add("dh-reveal-js");
       const revealObserver = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
+          /* cascata curta entre os que entram juntos: o olho percebe
+             a sequência mesmo rolando rápido no mobile */
+          const entering = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+              (a, b) =>
+                a.boundingClientRect.top - b.boundingClientRect.top,
+            );
+          entering.forEach((entry, index) => {
+            const el = entry.target as HTMLElement;
+            const delay = Math.min(index * 90, 270);
             revealObserver.unobserve(el);
+            el.style.setProperty("--dh-reveal-delay", `${delay}ms`);
             el.classList.add("is-revealed");
             /* depois da transição, devolve o elemento ao estado natural
                (hover/escalonamento intactos, opacidade final 1) */
             timers.push(
               window.setTimeout(() => {
                 el.classList.remove("dh-reveal", "is-revealed");
-              }, 700),
+                el.style.removeProperty("--dh-reveal-delay");
+              }, 800 + delay),
             );
           });
         },
-        { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0 },
       );
       revealEls.forEach((el) => revealObserver.observe(el));
       observers.push(revealObserver);

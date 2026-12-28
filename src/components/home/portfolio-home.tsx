@@ -183,9 +183,6 @@ export const PortfolioHome = ({
   const pizza = fixados.find(
     (projeto) => projeto.name.toLowerCase() === "projeto-pizza",
   );
-  const giga = fixados.find(
-    (projeto) => projeto.name.toLowerCase() === "loja-giga-tech",
-  );
 
   return (
     <div className="dh-home">
@@ -295,10 +292,10 @@ export const PortfolioHome = ({
               <figure className="dh-hero-photo">
                 <div className="dh-hero-photo-frame">
                   <Image
-                    src="/imagens/landm-hero.webp"
+                    src="/imagens/landm-hero2.webp"
                     alt="Foto de Douglas Peltier"
-                    width={777}
-                    height={764}
+                    width={749}
+                    height={768}
                     priority
                     sizes="(max-width: 991px) 420px, 480px"
                   />
@@ -352,7 +349,7 @@ export const PortfolioHome = ({
                 {fixados.map((projeto, indice) => {
                   const imagem = imagemDoProjeto(projeto);
                   return (
-                    <li key={projeto.id} className="dh-fix-item">
+                    <li key={projeto.id} className="dh-fix-item dh-reveal">
                       {imagem ? (
                         <Image
                           className="dh-fix-img"
@@ -503,12 +500,12 @@ export const PortfolioHome = ({
                     <span />
                   </span>
                   <span className="dh-browser-url">
-                    gigaatech.vercel.app
+                    helsi-d.vercel.app
                   </span>
                 </div>
                 <Image
-                  src="/projimg/gt-1.webp"
-                  alt="Screenshot da Loja-giga-tech, loja virtual com catálogo e checkout pelo WhatsApp"
+                  src="/projimg/portifolio-1.webp"
+                  alt="Screenshot do Portifolio, site pessoal com Next.js e TypeScript no layout atual"
                   width={800}
                   height={450}
                   sizes="(max-width: 991px) 100vw, 640px"
@@ -540,11 +537,11 @@ export const PortfolioHome = ({
                 </ul>
                 <a
                   className="dh-link"
-                  href={giga?.homepage ?? "https://gigaatech.vercel.app"}
+                  href="https://helsi-d.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Ver a Loja-giga-tech ao vivo &#8599;
+                  Ver o Portifolio ao vivo &#8599;
                 </a>
               </div>
             </div>
