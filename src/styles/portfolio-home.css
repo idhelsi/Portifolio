@@ -1,11 +1,11 @@
 /* ============================================================
-   Página inicial do portfólio (layout aprovado 2026-12-27, aplicado 2026-12-28) — dh- grafite + terracota
+   Página inicial do portfólio (layout aprovado 2026-12-27, aplicado 2026-12-28) — dh- grafite + amarelo (tema portfólio)
    Escopado em .dh-home para não colidir com as utilitárias dh- existentes.
    Regras: só px para fonte/espaço, uma função por classe dh-,
    conteúdo visível sem JS, movimento só com suporte nativo.
    ============================================================ */
 .dh-home {
-  /* Paleta grafite + terracota dh- (valores do portfólio real) */
+  /* Paleta tema portfólio dh-: amarelo #ffcc00 sobre grafite (identidade antiga, sem laranja da Apetiz) */
   --dh-bg: #0f0e12;              /* novo: fundo quase preto derivado do grafite */
   --dh-surface: #17161b;         /* superfícies */
   --dh-card: #25262a;            /* cartões elevados */
@@ -13,11 +13,11 @@
   --dh-text: #dfdfe4;
   --dh-text-muted: #a7adb8;
   --dh-text-faint: #798189;      /* só texto grande/apoio (AA conferido) */
-  --dh-primary: #c2410c;         /* terracota dh- */
-  --dh-primary-hover: #9a3412;
-  --dh-primary-soft: #ffedd5;
-  --dh-primary-on-dark: #ea7a4a; /* novo: terracota clareado p/ texto sobre escuro (AA) */
-  --dh-on-primary: #ffffff;
+  --dh-primary: #ffcc00;         /* amarelo tema portfólio */
+  --dh-primary-hover: #e6b800;
+  --dh-primary-soft: #3a3200;
+  --dh-primary-on-dark: #ffcc00; /* amarelo sobre grafite (AA) */
+  --dh-on-primary: #17161b; /* texto escuro sobre amarelo (AA) */
   --dh-success: #4ade80;         /* só status de disponibilidade */
   --dh-font: var(--font-geist-sans), "Geist", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --dh-font-mono: var(--font-geist-mono), "Geist Mono", "DejaVu Sans Mono", ui-monospace, monospace;
@@ -185,13 +185,13 @@ html { scroll-behavior: smooth; }
 .dh-home .dh-btn-primary { background: var(--dh-primary); color: var(--dh-on-primary); }
 .dh-home .dh-btn-primary:hover {
   background: var(--dh-primary-hover);
-  box-shadow: 0 8px 32px rgb(194 65 12 / 0.45);
+  box-shadow: 0 8px 32px rgb(255 204 0 / 0.45);
   transform: translateY(-2px);
 }
 .dh-home .dh-btn-ghost { background: transparent; color: var(--dh-text); border-color: var(--dh-border); }
 .dh-home .dh-btn-ghost:hover {
   border-color: var(--dh-primary-on-dark);
-  box-shadow: 0 8px 32px rgb(194 65 12 / 0.28);
+  box-shadow: 0 8px 32px rgb(255 204 0 / 0.28);
   transform: translateY(-2px);
 }
 .dh-home .dh-btn-sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
@@ -270,7 +270,7 @@ html { scroll-behavior: smooth; }
   right: -200px;
   width: 760px;
   height: 600px;
-  background: radial-gradient(closest-side, rgb(194 65 12 / 0.26), rgb(194 65 12 / 0) 72%);
+  background: radial-gradient(closest-side, rgb(255 204 0 / 0.26), rgb(255 204 0 / 0) 72%);
   pointer-events: none;
 }
 .dh-home .dh-hero-inner { position: relative; }
@@ -420,7 +420,7 @@ html { scroll-behavior: smooth; }
   .dh-home .dh-hero-photo img { aspect-ratio: 837 / 906; }
 }
 
-/* Moldura de navegador desenhada em CSS + glow terracota */
+/* Moldura de navegador desenhada em CSS + glow amarelo */
 .dh-home .dh-mockup-wrap { position: relative; }
 @media (min-width: 992px) { .dh-home .dh-mockup-wrap { width: 88%; margin-left: 12%; } }
 .dh-home .dh-mockup-wrap::before {
@@ -430,7 +430,7 @@ html { scroll-behavior: smooth; }
   left: 8%;
   right: 8%;
   bottom: -40px;
-  background: radial-gradient(closest-side, rgb(194 65 12 / 0.42), rgb(194 65 12 / 0) 75%);
+  background: radial-gradient(closest-side, rgb(255 204 0 / 0.42), rgb(255 204 0 / 0) 75%);
   filter: blur(24px);
   pointer-events: none;
 }
@@ -771,7 +771,7 @@ html { scroll-behavior: smooth; }
 .dh-home .dh-card:focus-within .dh-card-img { transform: scale(1.04); }
 .dh-home .dh-card:hover {
   border-color: var(--dh-primary);
-  box-shadow: 0 16px 48px rgb(194 65 12 / 0.30);
+  box-shadow: 0 16px 48px rgb(255 204 0 / 0.30);
   transform: translateY(-4px);
 }
 .dh-home .dh-card-img {
@@ -804,7 +804,7 @@ html { scroll-behavior: smooth; }
   width: 220px;
   height: 220px;
   border-radius: 999px;
-  background: radial-gradient(closest-side, rgb(194 65 12 / 0.45), rgb(194 65 12 / 0) 72%);
+  background: radial-gradient(closest-side, rgb(255 204 0 / 0.45), rgb(255 204 0 / 0) 72%);
 }
 .dh-home .dh-card-arte span {
   position: relative;
@@ -866,7 +866,7 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-phase:hover {
   border-color: var(--dh-primary);
-  box-shadow: 0 14px 40px rgb(194 65 12 / 0.26);
+  box-shadow: 0 14px 40px rgb(255 204 0 / 0.26);
   transform: translateY(-4px);
 }
 .dh-home .dh-phase-num {
@@ -981,7 +981,7 @@ html { scroll-behavior: smooth; }
   left: -200px;
   width: 900px;
   height: 560px;
-  background: radial-gradient(closest-side, rgb(194 65 12 / 0.28), rgb(194 65 12 / 0) 72%);
+  background: radial-gradient(closest-side, rgb(255 204 0 / 0.28), rgb(255 204 0 / 0) 72%);
   pointer-events: none;
 }
 .dh-home .dh-closing-inner { position: relative; }
