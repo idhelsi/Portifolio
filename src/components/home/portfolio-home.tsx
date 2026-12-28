@@ -292,10 +292,10 @@ export const PortfolioHome = ({
               <figure className="dh-hero-photo">
                 <div className="dh-hero-photo-frame">
                   <Image
-                    src="/imagens/landm-hero2.webp"
+                    src="/imagens/landm.webp"
                     alt="Foto de Douglas Peltier"
-                    width={749}
-                    height={768}
+                    width={837}
+                    height={906}
                     priority
                     sizes="(max-width: 991px) 420px, 480px"
                   />
