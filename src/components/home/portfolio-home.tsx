@@ -294,7 +294,7 @@ export const PortfolioHome = ({
                     src="/imagens/foto-sem-pontinhos-brancos.webp"
                     alt="Foto de Douglas Peltier"
                     width={837}
-                    height={906}
+                    height={940}
                     priority
                     quality={95}
                     sizes="(max-width: 991px) 420px, 480px"
