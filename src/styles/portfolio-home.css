@@ -398,9 +398,11 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-hero-photo img {
   width: 100%;
+  height: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 18%;
+  /* enquadramento anterior aprovado: cabeça inteira com respiro no topo */
+  object-position: center 0%;
 }
 .dh-home .dh-hero-photo figcaption {
   position: relative;
@@ -412,7 +414,7 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 991px) {
   .dh-home .dh-hero-photo { max-width: 420px; }
-  .dh-home .dh-hero-photo img { aspect-ratio: 1 / 1; }
+  .dh-home .dh-hero-photo img { aspect-ratio: 4 / 5; }
 }
 
 /* Moldura de navegador desenhada em CSS + glow terracota */
@@ -640,7 +642,7 @@ html { scroll-behavior: smooth; }
     transition: transform 320ms ease, background-color 320ms ease, box-shadow 320ms ease;
   }
   .dh-panel-js .dh-home .dh-fix-item.is-active {
-    transform: translateX(14px);
+    transform: none;
     background-color: var(--dh-surface);
     box-shadow: inset 4px 0px 0px var(--dh-primary);
   }
@@ -674,12 +676,12 @@ html { scroll-behavior: smooth; }
 }
 /* Item inativo NUNCA apaga: opacidade 1 sempre (apagar o item inteiro
    derrubava descrição/número/chips abaixo de AA 4,5:1 — QA B1).
-   O ativo se destaca por barra + deslocamento + fundo + cor do nome. */
+   O ativo se destaca por barra + fundo + cor do nome, sem deslocar. */
 @keyframes dh-fix-light {
-  0% { transform: translateX(0px); background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
-  22% { transform: translateX(14px); background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
-  78% { transform: translateX(14px); background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
-  100% { transform: translateX(0px); background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
+  0% { transform: none; background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
+  22% { transform: none; background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
+  78% { transform: none; background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
+  100% { transform: none; background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
 }
 @keyframes dh-fix-name-light {
   0% { color: var(--dh-text); }
@@ -1118,7 +1120,7 @@ html { scroll-behavior: smooth; }
       animation-range: entry 0% cover 60%;
     }
     /* lista de fixados responde ao scroll também no mobile:
-       item em leitura desliza e acende a barra (scrub) */
+       item em leitura acende barra/fundo sem deslocar (scrub) */
     @media (max-width: 991px) {
       .dh-home .dh-fix-item {
         animation: dh-fix-light 1ms linear both;
@@ -1129,16 +1131,17 @@ html { scroll-behavior: smooth; }
   }
 }
 @keyframes dh-hero-photo-drift {
-  from { transform: translateY(-20px) scale(1.14); }
-  to { transform: translateY(20px) scale(1.14); }
+  /* sem zoom: scale cortava a cabeça; só deslocamento leve da moldura */
+  from { transform: translateY(-10px); }
+  to { transform: translateY(10px); }
 }
 @keyframes dh-hero-text-drift {
   from { transform: translateY(0px); }
   to { transform: translateY(-28px); }
 }
 @keyframes dh-ghost-drift {
-  from { transform: translateX(36px); }
-  to { transform: translateX(-36px); }
+  from { transform: translateY(14px); opacity: 0.55; }
+  to { transform: translateY(-14px); opacity: 1; }
 }
 @keyframes dh-img-parallax {
   from { transform: translateY(-12px) scale(1.12); }
@@ -1149,8 +1152,8 @@ html { scroll-behavior: smooth; }
   to { transform: scale(1); opacity: 1; }
 }
 @keyframes dh-wordmark-drift {
-  from { transform: translateX(48px); }
-  to { transform: translateX(0px); }
+  from { transform: translateY(24px); opacity: 0.4; }
+  to { transform: translateY(0px); opacity: 1; }
 }
 
 /* ---------- Movimento reduzido: tudo estático e legível ---------- */
@@ -1208,4 +1211,53 @@ html { scroll-behavior: smooth; }
   display: block;
   color: var(--dh-text);
   font-family: var(--dh-font);
+}
+
+/* ---------- Coreografia uau (tribunal 2026-12-28) ----------
+   Entrada do hero em cascata, brilho varrendo a moldura, títulos de
+   seção com linha que cresce no scroll. Só transform/opacity,
+   contido nos próprios elementos: zero overflow, zero CLS. */
+@media (prefers-reduced-motion: no-preference) {
+  .dh-home .dh-hero-text > * { animation: dh-hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  .dh-home .dh-hero-text > *:nth-child(1) { animation-delay: 60ms; }
+  .dh-home .dh-hero-text > *:nth-child(2) { animation-delay: 160ms; }
+  .dh-home .dh-hero-text > *:nth-child(3) { animation-delay: 280ms; }
+  .dh-home .dh-hero-text > *:nth-child(4) { animation-delay: 420ms; }
+  .dh-home .dh-hero-text > *:nth-child(5) { animation-delay: 540ms; }
+  .dh-home .dh-hero-text > *:nth-child(6) { animation-delay: 660ms; }
+  .dh-home .dh-hero-text > *:nth-child(7) { animation-delay: 780ms; }
+  .dh-home .dh-hero-text > *:nth-child(8) { animation-delay: 900ms; }
+  .dh-home .dh-hero-photo { animation: dh-hero-photo-in 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) 240ms both; }
+  .dh-home .dh-hero-photo-frame::before {
+    content: ""; position: absolute; inset: 0px; z-index: 2; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 48%, transparent 62%);
+    transform: translateY(-120%);
+    animation: dh-frame-sweep 1600ms ease 900ms both;
+  }
+  @supports (animation-timeline: view()) {
+    .dh-home .dh-section-head h2 {
+      animation: dh-title-rise 1ms linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes dh-hero-in {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@keyframes dh-hero-photo-in {
+  from { opacity: 0; transform: translateY(44px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes dh-frame-sweep {
+  from { transform: translateY(-120%); }
+  to { transform: translateY(120%); }
+}
+@keyframes dh-title-rise {
+  from { opacity: 0.15; transform: translateY(38px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-hero-text > *, .dh-home .dh-hero-photo, .dh-home .dh-section-head h2 { animation: none; opacity: 1; transform: none; }
+  .dh-home .dh-hero-photo-frame::before { display: none; }
 }
