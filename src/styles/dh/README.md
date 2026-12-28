@@ -6,7 +6,8 @@ Estrutura aplicada localmente a partir da prévia corrigida de 2026-12-26. O obj
 
 - `tokens.css` — tokens canônicos do `dh-`.
 - `utilities.css` — `dh-section`, `dh-grid` de 12 colunas e classes `dh-start-*` / `dh-end-*`.
-- `theme-portfolio.css` — tema oficial do portfólio, variante de breakpoint e compensações estruturais nomeadas.
+- `themes.css` — 5 paletas oficiais por casa do dh- (Apetiz, Portfólio, BlackHawk, Giga, wow-ed).
+- `theme-portfolio.css` — tema oficial do portfólio (amarelo #ffcc00/grafite, sem laranja da Apetiz), variante de breakpoint e compensações estruturais nomeadas.
 
 ## Tema oficial: `.dh-theme-portfolio`
 
