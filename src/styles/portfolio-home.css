@@ -207,26 +207,9 @@ html { scroll-behavior: smooth; }
   line-height: 1.5;
   border: 1px solid transparent;
 }
-/* Cores dos chips: mesmo mapa de linguagens do portfólio real
-   (função: identificar a tecnologia). */
-.dh-home .dh-chip-javascript { background: #eab308; color: #17161b; }
-.dh-home .dh-chip-typescript { background: #2563eb; color: #ffffff; }
-.dh-home .dh-chip-php { background: #9333ea; color: #ffffff; }
-.dh-home .dh-chip-html { background: #ef4444; color: #17161b; }
-.dh-home .dh-chip-css { background: #3b82f6; color: #17161b; }
-.dh-home .dh-chip-tailwind { background: #06b6d4; color: #17161b; }
-.dh-home .dh-chip-csharp { background: #16a34a; color: #17161b; }
-.dh-home .dh-chip-react { background: #60a5fa; color: #17161b; }
-.dh-home .dh-chip-nextjs { background: #000000; color: #ffffff; border-color: var(--dh-border); }
-.dh-home .dh-chip-prisma { background: #0f766e; color: #ffffff; }
-.dh-home .dh-chip-stripe { background: #4f46e5; color: #ffffff; }
-.dh-home .dh-chip-zustand { background: #b45309; color: #ffffff; }
-.dh-home .dh-chip-zod { background: #1d4ed8; color: #ffffff; }
-.dh-home .dh-chip-firebase { background: #f97316; color: #17161b; }
-.dh-home .dh-chip-mui { background: #0369a1; color: #ffffff; }
-.dh-home .dh-chip-styled { background: #db2777; color: #ffffff; }
-.dh-home .dh-chip-outro { background: #6b7280; color: #ffffff; }
-.dh-home .dh-chip-outline { background: transparent; color: var(--dh-text-muted); border-color: var(--dh-border); }
+/* Chips neutros (QA/RH 2026-12-29): uma cor só, da paleta
+   amarelo/grafite — a tecnologia se lê pelo nome, não pela cor. */
+.dh-home .dh-chip-outline { background: var(--dh-surface); color: var(--dh-text-muted); border-color: var(--dh-border); }
 .dh-home .dh-badge {
   display: inline-flex;
   align-items: center;
@@ -2979,4 +2962,91 @@ html { scroll-behavior: smooth; }
     .dh-home .dh-footer-row a:nth-child(4) { animation-range: entry 10% entry 92%; }
     .dh-home .dh-footer-row a:nth-child(5) { animation-range: entry 15% entry 95%; }
   }
+}
+
+/* ---------- Folha sem cobrir (QA/RH 2026-12-29) ----------
+   A troca diagonal (clip-path) deixava imagem e legenda parcialmente
+   sobrepostas no meio da rolagem. Agora é fade sequencial dentro da
+   moldura: a imagem nova só entra quando a anterior já saiu, sem
+   clip, sem deslocamento e sem cobrir título nem legenda. */
+@keyframes dh-panel-show {
+  0% { opacity: 0; clip-path: none; transform: none; }
+  18% { opacity: 0; clip-path: none; transform: none; }
+  30% { opacity: 1; clip-path: none; transform: none; }
+  78% { opacity: 1; clip-path: none; transform: none; }
+  90% { opacity: 0; clip-path: none; transform: none; }
+  100% { opacity: 0; clip-path: none; transform: none; }
+}
+@keyframes dh-caption-show {
+  0% { opacity: 0; transform: translateY(-50%); }
+  24% { opacity: 0; transform: translateY(-50%); }
+  34% { opacity: 1; transform: translateY(-50%); }
+  78% { opacity: 1; transform: translateY(-50%); }
+  88% { opacity: 0; transform: translateY(-50%); }
+  100% { opacity: 0; transform: translateY(-50%); }
+}
+@keyframes dh-caption-first {
+  0% { opacity: 0; transform: translateY(-50%); }
+  12% { opacity: 0; transform: translateY(-50%); }
+  22% { opacity: 1; transform: translateY(-50%); }
+  78% { opacity: 1; transform: translateY(-50%); }
+  88% { opacity: 0; transform: translateY(-50%); }
+  100% { opacity: 0; transform: translateY(-50%); }
+}
+@keyframes dh-caption-last {
+  0% { opacity: 0; transform: translateY(-50%); }
+  24% { opacity: 0; transform: translateY(-50%); }
+  34% { opacity: 1; transform: translateY(-50%); }
+  100% { opacity: 1; transform: translateY(-50%); }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .dh-panel-js .dh-home .dh-panel-shot img {
+    transition: opacity 320ms ease;
+  }
+}
+/* Ajuste QA da folha: crossfade curto só dentro da moldura (sem
+   painel apagado entre um fixado e outro) e legenda com fundo
+   próprio, nunca sobreposta. Chip "+N" (5º) ganha faixa própria. */
+@keyframes dh-panel-show {
+  0% { opacity: 0; clip-path: none; transform: none; }
+  12% { opacity: 1; clip-path: none; transform: none; }
+  84% { opacity: 1; clip-path: none; transform: none; }
+  100% { opacity: 0; clip-path: none; transform: none; }
+}
+.dh-home .dh-panel-caption span {
+  background: var(--dh-card);
+  padding-right: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dh-home .dh-fix-item .dh-chip:nth-child(5) { animation-range: entry 45% entry 100%; }
+    @media (max-width: 991px) {
+      .dh-home .dh-fix-item .dh-chip:nth-child(5) { animation-range: entry 40% entry 100%; }
+    }
+  }
+}
+/* Legenda sincronizada com a imagem (mesmos marcos do crossfade);
+   fundo próprio cobre a anterior — nunca duas legendas legíveis. */
+@keyframes dh-caption-show {
+  0% { opacity: 0; transform: translateY(-50%); }
+  12% { opacity: 1; transform: translateY(-50%); }
+  84% { opacity: 1; transform: translateY(-50%); }
+  100% { opacity: 0; transform: translateY(-50%); }
+}
+@keyframes dh-caption-first {
+  0% { opacity: 0; transform: translateY(-50%); }
+  12% { opacity: 1; transform: translateY(-50%); }
+  84% { opacity: 1; transform: translateY(-50%); }
+  100% { opacity: 0; transform: translateY(-50%); }
+}
+@keyframes dh-caption-last {
+  0% { opacity: 0; transform: translateY(-50%); }
+  12% { opacity: 1; transform: translateY(-50%); }
+  100% { opacity: 1; transform: translateY(-50%); }
+}
+@keyframes dh-odo {
+  0% { transform: none; opacity: 0; }
+  12% { transform: none; opacity: 1; }
+  84% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
 }
