@@ -10,25 +10,6 @@ import "@/styles/portfolio-home.css";
    Conteúdo dos projetos vem dos dados reais (fallback/GitHub);
    a vitrine é curada em src/app/page.tsx. */
 
-const chipClasse: Record<string, string> = {
-  javascript: "dh-chip-javascript",
-  typescript: "dh-chip-typescript",
-  php: "dh-chip-php",
-  html: "dh-chip-html",
-  css: "dh-chip-css",
-  tailwind: "dh-chip-tailwind",
-  "c#": "dh-chip-csharp",
-  react: "dh-chip-react",
-  "next.js": "dh-chip-nextjs",
-  prisma: "dh-chip-prisma",
-  stripe: "dh-chip-stripe",
-  zustand: "dh-chip-zustand",
-  zod: "dh-chip-zod",
-  firebase: "dh-chip-firebase",
-  mui: "dh-chip-mui",
-  "styled components": "dh-chip-styled",
-};
-
 const imagemDoProjeto = (projeto: Projeto) =>
   projetoImagens[projeto.name.toLowerCase()]?.[0] ?? null;
 
@@ -45,22 +26,36 @@ const descricaoDoProjeto = (projeto: Projeto) =>
     ? "Repositório de perfil do GitHub, sem descrição cadastrada."
     : "");
 
-const Chips = ({ projeto }: { projeto: Projeto }) => (
-  <ul className="dh-chips">
-    {projeto.languages.length ? (
-      projeto.languages.map((linguagem) => (
-        <li
-          key={linguagem}
-          className={`dh-chip ${chipClasse[linguagem.toLowerCase()] ?? "dh-chip-outro"}`}
-        >
-          {linguagem}
-        </li>
-      ))
-    ) : (
-      <li className="dh-chip dh-chip-outline">Perfil do GitHub</li>
-    )}
-  </ul>
-);
+/* Chips neutros e poucos (QA/RH 2026-12-29): no máximo 4 tecnologias
+   por projeto, todas na paleta amarelo/grafite; o restante vira "+N"
+   com os nomes no title — sem arco-íris competindo com o conteúdo. */
+const Chips = ({ projeto }: { projeto: Projeto }) => {
+  const visiveis = projeto.languages.slice(0, 4);
+  const restantes = projeto.languages.slice(4);
+  return (
+    <ul className="dh-chips">
+      {visiveis.length ? (
+        <>
+          {visiveis.map((linguagem) => (
+            <li key={linguagem} className="dh-chip dh-chip-outline">
+              {linguagem}
+            </li>
+          ))}
+          {restantes.length ? (
+            <li
+              className="dh-chip dh-chip-outline"
+              title={restantes.join(", ")}
+            >
+              +{restantes.length}
+            </li>
+          ) : null}
+        </>
+      ) : (
+        <li className="dh-chip dh-chip-outline">Perfil do GitHub</li>
+      )}
+    </ul>
+  );
+};
 
 const LinksDoProjeto = ({ projeto }: { projeto: Projeto }) => (
   <>
@@ -108,31 +103,26 @@ const fases = [
     titulo: "Especificar",
     descricao:
       "Defino o problema, o escopo e os critérios de aceite antes de escrever código.",
-    chips: ["Escopo", "Critérios de aceite"],
   },
   {
     titulo: "Gerar com agentes por função",
     descricao:
       "Uso agentes de IA por especialidade — front-end, design e QA — para acelerar a primeira versão.",
-    chips: ["Front-end", "Design", "QA"],
   },
   {
     titulo: "Revisar",
     descricao:
       "Leio e questiono cada trecho gerado, ajustando o que não atende ao padrão do projeto.",
-    chips: ["Leitura crítica", "Padrão do projeto"],
   },
   {
     titulo: "Testar e proteger",
     descricao:
       "Rodo build e testes, confiro o visual em desktop e mobile e faço varredura de segredos antes de entregar.",
-    chips: ["Build e testes", "Desktop + mobile", "Varredura de segredos"],
   },
   {
     titulo: "Entregar",
     descricao:
       "Publico só o que passou pela revisão, com o resultado conferido no ambiente real.",
-    chips: ["Revisão aprovada", "Ambiente real"],
   },
 ];
 
@@ -213,9 +203,8 @@ export const PortfolioHome = ({
                   </span>
                 </h1>
                 <p className="dh-hero-note">
-                  Desenvolvimento assistido por IA, com{" "}
-                  <strong>revisão, testes e varredura de segredos</strong> — a
-                  responsabilidade técnica é minha.
+                  Desenvolvimento assistido por IA — a{" "}
+                  <strong>responsabilidade técnica é minha</strong>.
                 </p>
                 <ul className="dh-badges">
                   {[
@@ -278,9 +267,6 @@ export const PortfolioHome = ({
                     sizes="(max-width: 991px) 420px, 480px"
                   />
                 </div>
-                <figcaption>
-                  Douglas Peltier
-                </figcaption>
               </figure>
             </div>
             <div className="dh-mockup-wrap">
@@ -458,7 +444,7 @@ export const PortfolioHome = ({
               numero="03"
               eyebrow="03 — Como eu trabalho"
               titulo="Processo em 5 fases"
-              lead="IA acelera a primeira versão; revisão, testes e responsabilidade técnica são minhas, do começo ao fim."
+              lead="Do problema à entrega, em cinco passos conferíveis."
             />
             <ol className="dh-phases">
               {fases.map((fase, indice) => (
@@ -466,13 +452,6 @@ export const PortfolioHome = ({
                   <span className="dh-phase-num">{indice + 1}</span>
                   <h3 className="dh-phase-title">{fase.titulo}</h3>
                   <p className="dh-phase-desc">{fase.descricao}</p>
-                  <ul className="dh-chips">
-                    {fase.chips.map((chip) => (
-                      <li key={chip} className="dh-chip dh-chip-outline">
-                        {chip}
-                      </li>
-                    ))}
-                  </ul>
                 </li>
               ))}
             </ol>
@@ -499,7 +478,7 @@ export const PortfolioHome = ({
               <div className="dh-about-text dh-reveal">
                 <p>
                   Sou <strong>Douglas Peltier</strong>, desenvolvedor
-                  front-end com foco em React, TypeScript e Liferay. Atuo
+                  front-end. Atuo
                   remotamente na{" "}
                   <strong>Petrosoft desde maio de 2025</strong>, construindo e
                   evoluindo interfaces web.
