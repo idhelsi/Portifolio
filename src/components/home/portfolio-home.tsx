@@ -380,6 +380,10 @@ export const PortfolioHome = ({
                         key={projeto.id}
                         className={indice === 0 ? "is-active" : undefined}
                       >
+                        <em className="dh-panel-count">
+                          {String(indice + 1).padStart(2, "0")}/
+                          {String(fixados.length).padStart(2, "0")}
+                        </em>
                         <strong>{projeto.name}</strong>
                       </span>
                     ))}
