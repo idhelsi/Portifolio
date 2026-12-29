@@ -150,19 +150,6 @@ const gruposSkills = [
     ],
   },
   { titulo: "Plataformas e back-end", itens: ["Liferay", "PHP", "Node", "Docker"] },
-  {
-    titulo: "Método de trabalho",
-    itens: [
-      "Agentes de IA por função",
-      "Revisão de código",
-      "Testes",
-      "Varredura de segredos",
-    ],
-  },
-  {
-    titulo: "Idiomas",
-    itens: ["Inglês intermediário", "Espanhol intermediário"],
-  },
 ];
 
 const navLinks = [
@@ -179,8 +166,6 @@ export const PortfolioHome = ({
   fixados: Projeto[];
   projetos: Projeto[];
 }) => {
-  const total = fixados.length + projetos.length;
-
   return (
     <div className="dh-home">
       <ScrollEffects />
@@ -227,10 +212,6 @@ export const PortfolioHome = ({
                     front-end com React e TypeScript
                   </span>
                 </h1>
-                <p className="dh-hero-lead">
-                  Trabalho com React, TypeScript, Next.js, JavaScript, HTML,
-                  CSS, Tailwind CSS, Liferay e PHP.
-                </p>
                 <p className="dh-hero-note">
                   Desenvolvimento assistido por IA, com{" "}
                   <strong>revisão, testes e varredura de segredos</strong> — a
@@ -298,7 +279,7 @@ export const PortfolioHome = ({
                   />
                 </div>
                 <figcaption>
-                  Douglas Peltier — React, TypeScript e Liferay
+                  Douglas Peltier
                 </figcaption>
               </figure>
             </div>
@@ -340,7 +321,7 @@ export const PortfolioHome = ({
               numero="01"
               eyebrow="01 — Fixados"
               titulo="Projetos em destaque"
-              lead={`Os ${fixados.length} projetos fixados do meu portfólio, na ordem que eu escolhi para apresentar primeiro.`}
+              lead="Os projetos que eu escolhi apresentar primeiro."
             />
             <div className="dh-vitrine">
               <ol className="dh-fix-list">
@@ -415,8 +396,8 @@ export const PortfolioHome = ({
             <CabecalhoSecao
               numero="02"
               eyebrow="02 — Todos os projetos"
-              titulo={`Mais ${projetos.length} projetos`}
-              lead={`${total} projetos no total, contando os ${fixados.length} fixados. Cada card leva ao repositório no GitHub; onde existe versão publicada, o link “Ver ao vivo” aparece também.`}
+              titulo="Mais projetos"
+              lead="Cada card leva ao repositório no GitHub; onde existe versão publicada, o link “Ver ao vivo” aparece também."
             />
             <ul className="dh-cards">
               {projetos.map((projeto) => {
@@ -491,60 +472,6 @@ export const PortfolioHome = ({
                 </li>
               ))}
             </ol>
-            <div className="dh-work-panel dh-reveal">
-              <div className="dh-browser">
-                <div className="dh-browser-bar">
-                  <span className="dh-browser-dots" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <span className="dh-browser-url">
-                    helsi-d.vercel.app
-                  </span>
-                </div>
-                <Image
-                  src="/imagens/foto-sem-pontinhos-brancos.webp"
-                  alt="Foto de Douglas Peltier, site pessoal com Next.js e TypeScript no layout atual"
-                  width={800}
-                  height={450}
-                  sizes="(max-width: 991px) 100vw, 640px"
-                />
-              </div>
-              <div>
-                <h3 className="dh-work-title">Antes de considerar pronto</h3>
-                <ul className="dh-checks">
-                  <li>
-                    <span>
-                      <strong>Build e testes</strong> rodando sem erro
-                    </span>
-                  </li>
-                  <li>
-                    <span>
-                      Visual conferido em <strong>desktop e mobile</strong>
-                    </span>
-                  </li>
-                  <li>
-                    <span>
-                      <strong>Varredura de segredos</strong> antes de entregar
-                    </span>
-                  </li>
-                  <li>
-                    <span>
-                      Resultado conferido no <strong>ambiente real</strong>
-                    </span>
-                  </li>
-                </ul>
-                <a
-                  className="dh-link"
-                  href="https://helsi-d.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver o Portifolio ao vivo &#8599;
-                </a>
-              </div>
-            </div>
             <p className="dh-quote dh-reveal">
               &ldquo;Só considero pronto o que consigo explicar, depurar e
               manter. A IA acelera a entrega —{" "}
@@ -586,32 +513,6 @@ export const PortfolioHome = ({
                   Busco código organizado, boa experiência para o usuário e
                   entregas consistentes em equipe.
                 </p>
-                <div className="dh-facts">
-                  <div className="dh-fact">
-                    <span className="dh-fact-label">Trabalho atual</span>
-                    <span className="dh-fact-value">
-                      Petrosoft, remoto, desde maio de 2025
-                    </span>
-                  </div>
-                  <div className="dh-fact">
-                    <span className="dh-fact-label">Formação</span>
-                    <span className="dh-fact-value">
-                      ADS na Estácio, em andamento
-                    </span>
-                  </div>
-                  <div className="dh-fact">
-                    <span className="dh-fact-label">Idiomas</span>
-                    <span className="dh-fact-value">
-                      Inglês e espanhol intermediários
-                    </span>
-                  </div>
-                  <div className="dh-fact">
-                    <span className="dh-fact-label">Disponibilidade</span>
-                    <span className="dh-fact-value">
-                      Início imediato, trabalho remoto
-                    </span>
-                  </div>
-                </div>
               </div>
               <div className="dh-reveal">
                 {gruposSkills.map((grupo) => (
