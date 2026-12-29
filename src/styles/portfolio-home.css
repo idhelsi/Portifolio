@@ -1418,7 +1418,7 @@ html { scroll-behavior: smooth; }
   .dh-panel-js .dh-home .dh-panel-shot img {
     opacity: 1;
     clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%);
-    transform: translateX(26px) scale(1.07);
+    transform: translateX(26px) scale(1.12);
     transition: clip-path 650ms ease, transform 650ms ease;
   }
   .dh-panel-js .dh-home .dh-panel-shot img:nth-child(1) { z-index: 1; }
@@ -1470,7 +1470,7 @@ html { scroll-behavior: smooth; }
   0% {
     opacity: 1;
     clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%);
-    transform: translateX(26px) scale(1.07);
+    transform: translateX(26px) scale(1.12);
   }
   22% {
     opacity: 1;
@@ -2717,4 +2717,266 @@ html { scroll-behavior: smooth; }
 }
 @media print and (max-width: 991px) {
   .dh-home .dh-hero-photo::after { transform: translate(10px, 10px); }
+}
+
+/* ---------- Correção folha + letras + footer (Douglas 2026-12-29) ----------
+   Folha desktop: a troca completava em ~130px de rolagem (salto) e a
+   legenda sumia no começo/fim do painel. Agora a folha varre em
+   ~320px, legenda troca no meio da varredura, primeira entra cedo e
+   última fica até o painel sair. Letras: citação começa apagada e
+   ganha cor da esquerda p/ direita ao rolar (mecânica, visual dh-).
+   Footer: sem espaço morto depois do nome. */
+.dh-home { overflow: clip; } /* brilho do fechamento nao cria rolagem morta depois do nome */
+.dh-home .dh-closing { padding-bottom: 44px; }
+.dh-home .dh-footer { padding-top: 26px; }
+.dh-home .dh-wordmark { margin: 6px 0 12px 0; line-height: 0.98; }
+@media (max-width: 767px) {
+  .dh-home .dh-closing { padding-bottom: 36px; }
+  .dh-home .dh-footer { padding-top: 20px; }
+  .dh-home .dh-wordmark { margin: 4px 0 10px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (min-width: 992px) {
+      .dh-home .dh-panel-shot img,
+      .dh-home .dh-panel-caption span,
+      .dh-home .dh-panel-caption .dh-panel-count,
+      .dh-home .dh-fix-item,
+      .dh-home .dh-fix-item .dh-fix-name {
+        animation-range: cover 20% cover 80%;
+      }
+      .dh-home .dh-panel-shot img:nth-child(1),
+      .dh-home .dh-panel-caption span:nth-child(1) {
+        animation-range: cover 6% cover 80%;
+      }
+      .dh-home .dh-panel-caption span:nth-child(1) { animation-name: dh-caption-first; }
+      .dh-home .dh-panel-caption span:nth-child(6) {
+        animation-name: dh-caption-last;
+        animation-range: cover 20% cover 92%;
+      }
+    }
+    /* letras da citação: apagadas -> cor, varredura esquerda->direita */
+    .dh-home .dh-quote {
+      background-image: linear-gradient(90deg,
+        var(--dh-text) 0%, var(--dh-text) 46%,
+        rgb(154 152 168 / 0.62) 54%, rgb(154 152 168 / 0.62) 100%);
+      background-size: 220% 100%;
+      background-position: 100% 0%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: dh-quote-grow 1ms linear backwards,
+        dh-quote-letters 1ms linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 45%, entry 10% cover 62%;
+    }
+    .dh-home .dh-quote-accent {
+      background-image:
+        linear-gradient(90deg,
+          var(--dh-primary-on-dark) 0%, var(--dh-primary-on-dark) 46%,
+          rgb(255 204 0 / 0.46) 54%, rgb(255 204 0 / 0.46) 100%),
+        linear-gradient(var(--dh-primary), var(--dh-primary));
+      background-repeat: no-repeat, no-repeat;
+      background-position: 100% 0%, 0% 100%;
+      background-size: 220% 100%, 0% 3px;
+      -webkit-background-clip: text, border-box;
+      background-clip: text, border-box;
+      color: transparent;
+      animation: dh-quote-letters 1ms linear both,
+        dh-quote-underline 1ms linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 28% cover 78%, entry 30% cover 55%;
+    }
+  }
+}
+/* folha varre devagar: completa em 42% da faixa (~320px de rolagem).
+   Scale inicial 1.12 (não 1.07): o translateX(26px) desloca a borda
+   esquerda do elemento junto com o clip; com 1.07 a sangria do scale
+   (0.07 x 239px = 16.7px) não cobria os 26px e sobrava uma faixa do
+   item anterior na borda esquerda no começo da troca. Com 1.12 a
+   sangria é 28.7px > 26px em todo o percurso até os 42%. */
+@keyframes dh-panel-show {
+  0% { opacity: 1; clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%); transform: translateX(26px) scale(1.12); }
+  42% { opacity: 1; clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%); transform: translateX(4px) scale(1.05); }
+  82% { opacity: 1; clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%); transform: translateX(-10px) scale(1.05); }
+  100% { opacity: 1; clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%); transform: translateX(-16px) scale(1.05); }
+}
+@keyframes dh-caption-show {
+  0% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  30% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  42% { opacity: 1; transform: translateY(-50%); }
+  86% { opacity: 1; transform: translateY(-50%); }
+  96% { opacity: 0; transform: translateY(calc(-50% - 14px)); }
+  100% { opacity: 0; transform: translateY(calc(-50% - 14px)); }
+}
+@keyframes dh-caption-first {
+  0% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  8% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  20% { opacity: 1; transform: translateY(-50%); }
+  86% { opacity: 1; transform: translateY(-50%); }
+  95% { opacity: 0; transform: translateY(calc(-50% - 14px)); }
+  100% { opacity: 0; transform: translateY(calc(-50% - 14px)); }
+}
+@keyframes dh-caption-last {
+  0% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  24% { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  34% { opacity: 1; transform: translateY(-50%); }
+  100% { opacity: 1; transform: translateY(-50%); }
+}
+@keyframes dh-odo {
+  0% { transform: translateY(14px); opacity: 0; }
+  30% { transform: translateY(14px); opacity: 0; }
+  42% { transform: translateY(0px); opacity: 1; }
+  86% { transform: translateY(0px); opacity: 1; }
+  96% { transform: translateY(-14px); opacity: 0; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes dh-fix-light {
+  0% { transform: none; background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
+  42% { transform: none; background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
+  86% { transform: none; background-color: var(--dh-surface); box-shadow: inset 4px 0px 0px var(--dh-primary); }
+  100% { transform: none; background-color: transparent; box-shadow: inset 0px 0px 0px var(--dh-primary); }
+}
+@keyframes dh-fix-name-light {
+  0% { color: var(--dh-text); }
+  42% { color: var(--dh-primary-on-dark); }
+  86% { color: var(--dh-primary-on-dark); }
+  100% { color: var(--dh-text); }
+}
+@keyframes dh-quote-letters {
+  from { background-position: 100% 0%, 0% 100%; }
+  to { background-position: 0% 0%, 0% 100%; }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .dh-panel-js .dh-home .dh-panel-shot img {
+    transition: clip-path 900ms ease, transform 900ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .dh-home .dh-quote, .dh-home .dh-quote-accent {
+    animation: none; background-image: none; color: CanvasText;
+    -webkit-background-clip: border-box; background-clip: border-box;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-quote, .dh-home .dh-quote-accent {
+    animation: none; background-image: none; color: inherit;
+    -webkit-background-clip: border-box; background-clip: border-box;
+  }
+  .dh-home .dh-quote-accent { color: var(--dh-primary-on-dark); }
+}
+@media print {
+  .dh-home .dh-quote, .dh-home .dh-quote-accent {
+    animation: none; background-image: none; color: inherit;
+    -webkit-background-clip: border-box; background-clip: border-box;
+  }
+  .dh-home .dh-quote-accent { color: var(--dh-primary-on-dark); }
+}
+
+/* Moldura mobile discreta (Douglas 2026-12-29): foto nao sai da
+   moldura, sem 3D estranho — deslocamento curto, sombra suave. */
+@media (max-width: 991px) {
+  .dh-home .dh-hero-photo::after {
+    transform: translate(6px, 6px);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.45);
+  }
+  .dh-home .dh-hero-photo figcaption { margin-top: 18px; }
+  @keyframes dh-frame-offset {
+    from { transform: translate(6px, 6px); opacity: 1; }
+    to { transform: translate(10px, 10px); opacity: 0.75; }
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 991px) {
+  .dh-home .dh-hero-photo::after { transform: translate(6px, 6px); }
+}
+@media print and (max-width: 991px) {
+  .dh-home .dh-hero-photo::after { transform: translate(6px, 6px); }
+}
+
+/* 100% antes do menu (Douglas 2026-12-29): no mobile toda entrada
+   completa ainda na faixa de entrada (entry), muito antes de o item
+   chegar ao menu fixo do topo. Gestos preservados, ranges curtos.
+   Corpo do card com fundo proprio: nome nunca fica sobre a imagem. */
+.dh-home .dh-card-body { position: relative; z-index: 1; background: var(--dh-surface); }
+@media (max-width: 991px) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dh-home .dh-section-head h2 { animation-range: entry 0% entry 80%; }
+      .dh-home .dh-section-head .dh-eyebrow::before { animation-range: entry 0% entry 75%; }
+      .dh-home .dh-section-lead { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-fix-item { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-fix-num { animation-range: entry 0% entry 80%; }
+      .dh-home .dh-fix-name { animation-range: entry 5% entry 85%; }
+      .dh-home .dh-fix-desc { animation-range: entry 10% entry 90%; }
+      .dh-home .dh-fix-img { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(1) { animation-range: entry 15% entry 88%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(2) { animation-range: entry 22% entry 92%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(3) { animation-range: entry 29% entry 96%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(4) { animation-range: entry 36% entry 100%; }
+      .dh-home .dh-fix-links a { animation-range: entry 20% entry 95%; }
+      .dh-home .dh-card { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-card-body { animation-range: entry 8% entry 90%; }
+      .dh-home .dh-card-arte span { animation-range: entry 0% entry 80%; }
+      .dh-home .dh-card-name { animation-range: entry 15% entry 92%; }
+      .dh-home .dh-card-desc { animation-range: entry 12% entry 92%; }
+      .dh-home .dh-card-links a { animation-range: entry 22% entry 98%; }
+      .dh-home .dh-card .dh-chip { animation-range: entry 18% entry 95%; }
+      .dh-home .dh-phase { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-phase-num { animation-range: entry 0% entry 80%; }
+      .dh-home .dh-phase-title { animation-range: entry 5% entry 88%; }
+      .dh-home .dh-phase-desc { animation-range: entry 10% entry 92%; }
+      .dh-home .dh-phase .dh-chip:nth-child(1) { animation-range: entry 15% entry 90%; }
+      .dh-home .dh-phase .dh-chip:nth-child(2) { animation-range: entry 22% entry 95%; }
+      .dh-home .dh-phase .dh-chip:nth-child(3) { animation-range: entry 29% entry 100%; }
+      .dh-home .dh-quote {
+        animation-range: entry 0% entry 85%, entry 5% entry 92%;
+      }
+      .dh-home .dh-quote-accent {
+        animation-range: entry 20% entry 100%, entry 25% entry 95%;
+      }
+      .dh-home .dh-about-text p { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-skill-group { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-skill-title { animation-range: entry 8% entry 88%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(1) { animation-range: entry 8% entry 82%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(2) { animation-range: entry 15% entry 86%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(3) { animation-range: entry 22% entry 90%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(4) { animation-range: entry 29% entry 94%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(5) { animation-range: entry 36% entry 97%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(6) { animation-range: entry 43% entry 100%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(7) { animation-range: entry 50% entry 100%; }
+      .dh-home .dh-closing-title { animation-range: entry 0% entry 85%; }
+      .dh-home .dh-closing .dh-eyebrow { animation-range: entry 0% entry 75%; }
+      .dh-home .dh-closing-lead { animation-range: entry 5% entry 88%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(1) { animation-range: entry 0% entry 82%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(2) { animation-range: entry 6% entry 86%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(3) { animation-range: entry 12% entry 90%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(4) { animation-range: entry 18% entry 94%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(5) { animation-range: entry 24% entry 97%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(6) { animation-range: entry 30% entry 100%; }
+      .dh-home .dh-browser { animation-range: entry 0% entry 88%; }
+      .dh-home .dh-browser-dots span:nth-child(1) { animation-range: entry 8% entry 80%; }
+      .dh-home .dh-browser-dots span:nth-child(2) { animation-range: entry 16% entry 86%; }
+      .dh-home .dh-browser-dots span:nth-child(3) { animation-range: entry 24% entry 92%; }
+    }
+  }
+  /* reveal JS mais curto no mobile: termina antes do menu */
+  .dh-reveal-js .dh-home .dh-reveal,
+  .dh-reveal-js .dh-home .dh-card.dh-reveal,
+  .dh-reveal-js .dh-home .dh-card.dh-reveal .dh-card-img {
+    transition-duration: 450ms, 450ms, 180ms, 180ms;
+  }
+}
+
+/* Footer no fim da pagina: entrada completa em entry (cover nunca
+   completa no fim do documento e os links ficavam apagados). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dh-home .dh-wordmark { animation-range: entry 0% entry 90%; }
+    .dh-home .dh-wordmark-dot { animation-range: entry 0% entry 95%; }
+    .dh-home .dh-footer-copy { animation-range: entry 0% entry 85%; }
+    .dh-home .dh-footer-row a:nth-child(2) { animation-range: entry 0% entry 85%; }
+    .dh-home .dh-footer-row a:nth-child(3) { animation-range: entry 5% entry 88%; }
+    .dh-home .dh-footer-row a:nth-child(4) { animation-range: entry 10% entry 92%; }
+    .dh-home .dh-footer-row a:nth-child(5) { animation-range: entry 15% entry 95%; }
+  }
 }
