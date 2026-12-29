@@ -467,7 +467,7 @@ html { scroll-behavior: smooth; }
   text-overflow: ellipsis;
 }
 .dh-home .dh-browser img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
-.dh-home .dh-browser img.dh-browser-img-contain { aspect-ratio: 1852 / 520; object-fit: contain; background: #050505; }
+.dh-home .dh-browser img.dh-browser-img-contain { aspect-ratio: 1852 / 917; object-fit: contain; background: #050505; }
 .dh-home .dh-mockup-caption {
   position: relative;
   margin: 20px 0 0 0;

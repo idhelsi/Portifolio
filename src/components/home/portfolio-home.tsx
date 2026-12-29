@@ -317,16 +317,17 @@ export const PortfolioHome = ({
                 <Image
                   className="dh-browser-img-contain"
                   src="/projimg/apetiz-landing.webp"
-                  alt="Página inicial da Apetiz, SaaS multi-restaurante com cardápio online e pedido no WhatsApp"
+                  alt="Página inicial inteira da Apetiz, SaaS multi-restaurante com cardápio online e pedido no WhatsApp; lojas da imagem são demonstrativas"
                   width={1852}
-                  height={520}
+                  height={917}
                   sizes="(max-width: 991px) 100vw, 1010px"
                 />
               </div>
               <p className="dh-mockup-caption">
                 Apetiz — SaaS multi-restaurante com Next.js, React,
                 TypeScript, Prisma, PostgreSQL e design system dh-.
-                Produto próprio em validação, código privado.
+                Produto próprio em validação, código privado. Lojas da
+                imagem são demonstrativas.
               </p>
             </div>
           </div>
