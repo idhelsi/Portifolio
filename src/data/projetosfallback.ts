@@ -2,14 +2,14 @@ export const projetosFallback = [
   {
     "id": 982209905,
     "name": "projeto-pizza",
-    "description": "Aplicação full stack de pizzaria com Next.js, TypeScript, Prisma, PostgreSQL e Stripe",
+    "description": "Aplicação full stack de pizzaria, do cardápio ao pagamento.",
     "html_url": "https://github.com/idhelsi/projeto-pizza",
     "language": "TypeScript"
   },
   {
     "id": 966892486,
     "name": "Quiz",
-    "description": "Quiz interativo sobre JavaScript com feedback instantâneo.",
+    "description": "Quiz interativo com feedback instantâneo.",
     "html_url": "https://github.com/idhelsi/Quiz",
     "language": "JavaScript"
   },
@@ -23,21 +23,21 @@ export const projetosFallback = [
   {
     "id": 961402371,
     "name": "multform",
-    "description": "Aplicação de cadastro de desenvolvedores em React.",
+    "description": "Aplicação de cadastro de desenvolvedores.",
     "html_url": "https://github.com/idhelsi/multform",
     "language": "TypeScript"
   },
   {
     "id": 959217899,
     "name": "rpg",
-    "description": "Jogo em React onde personagens se movem em um mapa.",
+    "description": "Jogo onde personagens se movem em um mapa.",
     "html_url": "https://github.com/idhelsi/rpg",
     "language": "TypeScript"
   },
   {
     "id": 957480469,
     "name": "gallery",
-    "description": "Galeria de fotos com upload e deleção usando Firebase.",
+    "description": "Galeria de fotos com upload e deleção.",
     "html_url": "https://github.com/idhelsi/gallery",
     "language": "TypeScript"
   },
@@ -58,7 +58,7 @@ export const projetosFallback = [
   {
     "id": 945050637,
     "name": "whatsapp-clone",
-    "description": "Aplicativo de chat em tempo real com React e Firebase.",
+    "description": "Aplicativo de chat em tempo real.",
     "html_url": "https://github.com/idhelsi/whatsapp-clone",
     "language": "JavaScript"
   },
@@ -86,14 +86,14 @@ export const projetosFallback = [
   {
     "id": 940675813,
     "name": "react-memoria",
-    "description": "Jogo da memória em React com cronômetro e contagem.",
+    "description": "Jogo da memória com cronômetro e contagem.",
     "html_url": "https://github.com/idhelsi/react-memoria",
     "language": "TypeScript"
   },
   {
     "id": 937613617,
     "name": "react-calc-imc",
-    "description": "Calculadora de IMC em React, responsiva e modular.",
+    "description": "Calculadora de IMC responsiva e modular.",
     "html_url": "https://github.com/idhelsi/react-calc-imc",
     "language": "TypeScript"
   },
@@ -107,14 +107,14 @@ export const projetosFallback = [
   {
     "id": 927775234,
     "name": "e-commerce",
-    "description": "E-commerce em React com checkout intuitivo e responsivo.",
+    "description": "E-commerce com checkout intuitivo e responsivo.",
     "html_url": "https://github.com/idhelsi/e-commerce",
     "language": "TypeScript"
   },
   {
     "id": 922745090,
     "name": "Iphone-13-clone",
-    "description": "Landing page interativa do iPhone 13 Pro em HTML.",
+    "description": "Landing page interativa do iPhone 13 Pro.",
     "html_url": "https://github.com/idhelsi/Iphone-13-clone",
     "language": "CSS"
   },
@@ -157,14 +157,14 @@ export const projetosFallback = [
   {
     "id": 838605474,
     "name": "Jogo-da-velha",
-    "description": "Jogo da velha em HTML, CSS e JavaScript interativo.",
+    "description": "Jogo da velha interativo.",
     "html_url": "https://github.com/idhelsi/Jogo-da-velha",
     "language": "JavaScript"
   },
   {
     "id": 697067381,
     "name": "flappy-bird",
-    "description": "jogo do flappy bird usando html css e javascript",
+    "description": "Jogo do Flappy Bird no navegador.",
     "html_url": "https://github.com/idhelsi/flappy-bird",
     "language": "JavaScript"
   }
