@@ -180,9 +180,6 @@ export const PortfolioHome = ({
   projetos: Projeto[];
 }) => {
   const total = fixados.length + projetos.length;
-  const pizza = fixados.find(
-    (projeto) => projeto.name.toLowerCase() === "projeto-pizza",
-  );
 
   return (
     <div className="dh-home">
@@ -305,33 +302,33 @@ export const PortfolioHome = ({
                 </figcaption>
               </figure>
             </div>
-            {pizza && imagemDoProjeto(pizza) ? (
-              <div className="dh-mockup-wrap">
-                <div className="dh-browser">
-                  <div className="dh-browser-bar">
-                    <span className="dh-browser-dots" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                    <span className="dh-browser-url">
-                      github.com/idhelsi/projeto-pizza
-                    </span>
-                  </div>
-                  <Image
-                    src={imagemDoProjeto(pizza) as string}
-                    alt="Ilustração geométrica do projeto-pizza, aplicação full stack de pizzaria"
-                    width={1600}
-                    height={900}
-                    sizes="(max-width: 991px) 100vw, 1010px"
-                  />
+            <div className="dh-mockup-wrap">
+              <div className="dh-browser">
+                <div className="dh-browser-bar">
+                  <span className="dh-browser-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="dh-browser-url">
+                    Apetiz — produto próprio
+                  </span>
                 </div>
-                <p className="dh-mockup-caption">
-                  projeto-pizza — aplicação full stack com Next.js,
-                  TypeScript, Prisma, PostgreSQL e Stripe (ilustração)
-                </p>
+                <Image
+                  className="dh-browser-img-contain"
+                  src="/projimg/apetiz-landing.webp"
+                  alt="Página inicial da Apetiz, SaaS multi-restaurante com cardápio online e pedido no WhatsApp"
+                  width={1852}
+                  height={520}
+                  sizes="(max-width: 991px) 100vw, 1010px"
+                />
               </div>
-            ) : null}
+              <p className="dh-mockup-caption">
+                Apetiz — SaaS multi-restaurante com Next.js, React,
+                TypeScript, Prisma, PostgreSQL e design system dh-.
+                Produto próprio em validação, código privado.
+              </p>
+            </div>
           </div>
         </section>
 
