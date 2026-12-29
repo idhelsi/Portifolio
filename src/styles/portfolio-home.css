@@ -261,7 +261,9 @@ html { scroll-behavior: smooth; }
   position: relative;
   padding-top: 140px;
   padding-bottom: 80px;
-  overflow: hidden;
+  /* clip-x (nao hidden): hidden criaria scroll container e congelaria
+     as view-timelines do mockup; o brilho continua contido na horizontal */
+  overflow-x: clip;
 }
 .dh-home .dh-hero::before {
   content: "";
@@ -381,17 +383,26 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-social-row a:hover { color: var(--dh-primary-on-dark); }
 .dh-home .dh-hero-photo { position: relative; margin: 0; }
-.dh-home .dh-hero-photo-frame::after {
+/* Moldura amarela deslocada: mora na figura (sem recorte), atras da
+   foto, inteira visivel nos lados direito e de baixo. Dentro da
+   caixa da foto ela era cortada e parecia linha solta (Douglas). */
+.dh-home .dh-hero-photo::after {
   content: "";
   position: absolute;
-  inset: 0px;
-  border: 1px solid var(--dh-primary);
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  aspect-ratio: 837 / 940;
+  border: 2px solid var(--dh-primary);
   border-radius: var(--dh-radius);
+  transform: translate(14px, 14px);
   pointer-events: none;
 }
+.dh-home .dh-hero-photo-frame { z-index: 1; }
+.dh-home .dh-hero-photo figcaption { z-index: 1; }
 .dh-home .dh-hero-photo-frame {
   position: relative;
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
   border-radius: var(--dh-radius);
   border: 1px solid var(--dh-border);
   background: var(--dh-surface);
@@ -408,7 +419,7 @@ html { scroll-behavior: smooth; }
 }
 .dh-home .dh-hero-photo figcaption {
   position: relative;
-  margin-top: 12px;
+  margin-top: 30px;
   padding-left: 2px;
   font-family: var(--dh-font-mono);
   font-size: 13px;
@@ -416,6 +427,8 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 991px) {
   .dh-home .dh-hero-photo { max-width: 420px; }
+  .dh-home .dh-hero-photo::after { transform: translate(10px, 10px); }
+  .dh-home .dh-hero-photo figcaption { margin-top: 26px; }
   .dh-home .dh-hero-photo img { aspect-ratio: 837 / 940; }
 }
 
@@ -438,7 +451,7 @@ html { scroll-behavior: smooth; }
   border: 1px solid var(--dh-border);
   border-radius: var(--dh-radius);
   background: var(--dh-surface);
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
   box-shadow: 0 32px 80px rgb(0 0 0 / 0.55);
   text-align: left;
 }
@@ -519,7 +532,7 @@ html { scroll-behavior: smooth; }
    por dentro e o recorte acontece aqui — nunca vaza do card. */
 .dh-home .dh-fix-media {
   display: block;
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
   aspect-ratio: 16 / 9;
   border: 1px solid var(--dh-border);
   border-radius: var(--dh-radius-sm);
@@ -554,10 +567,10 @@ html { scroll-behavior: smooth; }
     border: 1px solid var(--dh-border);
     border-radius: var(--dh-radius);
     background: var(--dh-surface);
-    overflow: hidden;
+    overflow: clip; /* clip: nao congela view() dos filhos */
     box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
   }
-  .dh-home .dh-panel-shot { position: relative; overflow: hidden; }
+  .dh-home .dh-panel-shot { position: relative; overflow: clip; /* clip: nao congela view() dos filhos */ }
   .dh-home .dh-panel-shot img {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -626,8 +639,10 @@ html { scroll-behavior: smooth; }
 }
 @keyframes dh-caption-show {
   0% { opacity: 0; }
-  22% { opacity: 1; }
+  10% { opacity: 0; }
+  18% { opacity: 1; }
   78% { opacity: 1; }
+  86% { opacity: 0; }
   100% { opacity: 0; }
 }
 @keyframes dh-panel-show {
@@ -764,7 +779,7 @@ html { scroll-behavior: smooth; }
   background: var(--dh-surface);
   border: 1px solid var(--dh-border);
   border-radius: var(--dh-radius);
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 .dh-home .dh-card:hover .dh-card-img,
@@ -796,7 +811,7 @@ html { scroll-behavior: smooth; }
     var(--dh-card);
   background-size: 36px 36px, 36px 36px, auto;
   border-bottom: 1px solid var(--dh-border);
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
 }
 .dh-home .dh-card-arte::before {
   content: "";
@@ -973,7 +988,7 @@ html { scroll-behavior: smooth; }
 .dh-home .dh-skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Fechamento + contato ---------- */
-.dh-home .dh-closing { position: relative; overflow: hidden; }
+.dh-home .dh-closing { position: relative; overflow-x: clip; }
 .dh-home .dh-closing::before {
   content: "";
   position: absolute;
@@ -1006,7 +1021,7 @@ html { scroll-behavior: smooth; }
 /* ---------- Rodapé com wordmark cortado ---------- */
 .dh-home .dh-footer {
   border-top: 1px solid var(--dh-border);
-  overflow: hidden;
+  overflow: clip; /* clip: nao congela view() dos filhos */
   padding-top: 40px;
 }
 .dh-home .dh-footer-row {
@@ -1263,4 +1278,1443 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .dh-home .dh-hero-text > *, .dh-home .dh-hero-photo, .dh-home .dh-section-head h2 { animation: none; opacity: 1; transform: none; }
   .dh-home .dh-hero-photo-frame::before { display: none; }
+}
+
+/* ---------- Protótipo: 3 momentos fortes, resto quieto ----------
+   1) Hero sai em profundidade (título rápido, foto lenta, mockup
+      inclina/encolhe, chips em cascata).
+   2) Fixados trocam com corte diagonal (clip-path), parallax
+      contrário dentro da moldura e contador rolando.
+   3) Processo desenha a linha e acende cada número.
+   Só transform/opacity/clip-path, sem biblioteca nova, sem pin,
+   sem hijack. Sem suporte a animation-timeline, cai no reveal
+   atual; reduced-motion desliga tudo no bloco final. */
+
+/* will-change só durante a transição do reveal, não permanente */
+.dh-reveal-js .dh-home .dh-reveal { will-change: auto; }
+.dh-reveal-js .dh-home .dh-reveal.is-revealed { will-change: opacity, transform; }
+
+/* Contador do painel (odômetro) */
+.dh-home .dh-panel-count {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--dh-primary-on-dark);
+  margin-right: 12px;
+  display: inline-block;
+}
+
+/* Linha do Processo: trilho + progresso (vertical; horizontal no desktop largo) */
+.dh-home .dh-phases { position: relative; view-timeline-name: --dh-phases; view-timeline-axis: block; }
+.dh-home .dh-phases::before,
+.dh-home .dh-phases::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.dh-home .dh-phases::before { background: var(--dh-border); }
+.dh-home .dh-phases::after {
+  background: var(--dh-primary);
+  transform: scaleY(0);
+  transform-origin: 50% 0%;
+}
+@media (min-width: 1152px) {
+  .dh-home .dh-phases::before,
+  .dh-home .dh-phases::after {
+    left: 0px;
+    right: 0px;
+    top: -20px;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+  .dh-home .dh-phases::after { transform: scaleX(0); transform-origin: 0% 50%; }
+}
+.dh-home .dh-phase-num { border: 2px solid var(--dh-primary); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* 1) Hero em profundidade: título foge, foto fica, chips caem em cascata */
+    .dh-home .dh-hero-text > .dh-hero-title {
+      animation: dh-hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+        dh-hero-title-depth 1ms linear both;
+      animation-delay: 280ms, 0ms;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 700px;
+    }
+    .dh-home .dh-hero-photo {
+      animation: dh-hero-photo-in 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+        dh-hero-photo-depth 1ms linear both;
+      animation-delay: 240ms, 0ms;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 700px;
+    }
+    .dh-home .dh-badges .dh-badge {
+      animation: dh-chip-out 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+    .dh-home .dh-badges .dh-badge:nth-child(1) { animation-range: 0px 420px; }
+    .dh-home .dh-badges .dh-badge:nth-child(2) { animation-range: 60px 480px; }
+    .dh-home .dh-badges .dh-badge:nth-child(3) { animation-range: 120px 540px; }
+    .dh-home .dh-badges .dh-badge:nth-child(4) { animation-range: 180px 600px; }
+    .dh-home .dh-badges .dh-badge:nth-child(5) { animation-range: 240px 660px; }
+    .dh-home .dh-badges .dh-badge:nth-child(6) { animation-range: 300px 720px; }
+    .dh-home .dh-badges .dh-badge:nth-child(7) { animation-range: 360px 780px; }
+    .dh-home .dh-badges .dh-badge:nth-child(8) { animation-range: 420px 840px; }
+  }
+  @supports (animation-timeline: view()) {
+    /* 2) Contador rolando na mesma timeline de cada fixado */
+    @media (min-width: 992px) {
+      .dh-home .dh-panel-caption .dh-panel-count {
+        animation: dh-odo 1ms linear both;
+        animation-range: cover 28% cover 72%;
+      }
+      .dh-home .dh-panel-caption span:nth-child(1) .dh-panel-count { animation-timeline: --dh-fix-1; }
+      .dh-home .dh-panel-caption span:nth-child(2) .dh-panel-count { animation-timeline: --dh-fix-2; }
+      .dh-home .dh-panel-caption span:nth-child(3) .dh-panel-count { animation-timeline: --dh-fix-3; }
+      .dh-home .dh-panel-caption span:nth-child(4) .dh-panel-count { animation-timeline: --dh-fix-4; }
+      .dh-home .dh-panel-caption span:nth-child(5) .dh-panel-count { animation-timeline: --dh-fix-5; }
+      .dh-home .dh-panel-caption span:nth-child(6) .dh-panel-count { animation-timeline: --dh-fix-6; }
+      /* imagem nova por cima da anterior: o corte varre, não some */
+      .dh-home .dh-panel-shot img:nth-child(1) { z-index: 1; animation-range: cover 12% cover 72%; }
+      .dh-home .dh-panel-shot img:nth-child(2) { z-index: 2; }
+      .dh-home .dh-panel-shot img:nth-child(3) { z-index: 3; }
+      .dh-home .dh-panel-shot img:nth-child(4) { z-index: 4; }
+      .dh-home .dh-panel-shot img:nth-child(5) { z-index: 5; }
+      .dh-home .dh-panel-shot img:nth-child(6) { z-index: 6; }
+    }
+    /* mobile: a varredura diagonal acontece na imagem do próprio item */
+    @media (max-width: 991px) {
+      .dh-home .dh-fix-img {
+        animation: dh-fix-img-wipe 1ms linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+    /* 3) Linha do Processo cresce com a rolagem */
+    .dh-home .dh-phases::after {
+      animation: dh-phase-line 1ms linear both;
+      animation-timeline: --dh-phases;
+      animation-range: entry 10% cover 70%;
+    }
+    @media (min-width: 1152px) {
+      .dh-home .dh-phases::after { animation-name: dh-phase-line-x; }
+      /* números acendem em sequência conforme a linha avança */
+      .dh-home .dh-phase:nth-child(1) .dh-phase-num { animation-range: entry 0% entry 35%; }
+      .dh-home .dh-phase:nth-child(2) .dh-phase-num { animation-range: entry 15% entry 50%; }
+      .dh-home .dh-phase:nth-child(3) .dh-phase-num { animation-range: entry 30% entry 65%; }
+      .dh-home .dh-phase:nth-child(4) .dh-phase-num { animation-range: entry 45% entry 80%; }
+      .dh-home .dh-phase:nth-child(5) .dh-phase-num { animation-range: entry 60% entry 95%; }
+    }
+  }
+}
+
+/* Fallback JS do painel: mesmo corte diagonal, via classe */
+@media (min-width: 992px) {
+  .dh-panel-js .dh-home .dh-panel-shot img {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%);
+    transform: translateX(26px) scale(1.07);
+    transition: clip-path 650ms ease, transform 650ms ease;
+  }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(1) { z-index: 1; }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(2) { z-index: 2; }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(3) { z-index: 3; }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(4) { z-index: 4; }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(5) { z-index: 5; }
+  .dh-panel-js .dh-home .dh-panel-shot img:nth-child(6) { z-index: 6; }
+  .dh-panel-js .dh-home .dh-panel-shot img.is-active {
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateX(-10px) scale(1.05);
+  }
+}
+
+@keyframes dh-hero-title-depth {
+  from { transform: translateY(0px); opacity: 1; }
+  to { transform: translateY(-56px); opacity: 0.5; }
+}
+@keyframes dh-hero-photo-depth {
+  from { transform: translateY(0px) scale(1); }
+  to { transform: translateY(22px) scale(0.985); }
+}
+@keyframes dh-chip-out {
+  from { transform: translateY(0px); opacity: 1; }
+  to { transform: translateY(-20px); opacity: 0.3; }
+}
+/* Mockup inclina e encolhe ao sair (substitui o drift anterior) */
+@keyframes dh-mockup-drift {
+  from { transform: perspective(1200px) translateY(26px) rotateX(0deg) scale(1); }
+  to { transform: perspective(1200px) translateY(-12px) rotateX(7deg) scale(0.94); }
+}
+@media (max-width: 991px) {
+  /* mobile: metade da amplitude, sem rotateX */
+  @keyframes dh-mockup-drift {
+    from { transform: translateY(14px) scale(1); }
+    to { transform: translateY(-6px) scale(0.97); }
+  }
+  @keyframes dh-hero-title-depth {
+    from { transform: translateY(0px); opacity: 1; }
+    to { transform: translateY(-28px); opacity: 0.6; }
+  }
+  @keyframes dh-hero-photo-depth {
+    from { transform: translateY(0px) scale(1); }
+    to { transform: translateY(11px) scale(0.992); }
+  }
+}
+/* Corte diagonal do painel + parallax contrário (substitui o fade) */
+@keyframes dh-panel-show {
+  0% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%);
+    transform: translateX(26px) scale(1.07);
+  }
+  22% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateX(8px) scale(1.05);
+  }
+  78% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateX(-10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateX(-18px) scale(1.05);
+  }
+}
+@keyframes dh-fix-img-wipe {
+  0% {
+    clip-path: polygon(0% 0%, 0% 0%, -24% 100%, -24% 100%);
+    transform: translateY(-10px) scale(1.08);
+  }
+  55% {
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateY(0px) scale(1.08);
+  }
+  100% {
+    clip-path: polygon(0% 0%, 124% 0%, 100% 100%, 0% 100%);
+    transform: translateY(10px) scale(1.08);
+  }
+}
+@keyframes dh-odo {
+  0% { transform: translateY(14px); opacity: 0; }
+  10% { transform: translateY(14px); opacity: 0; }
+  18% { transform: translateY(0px); opacity: 1; }
+  78% { transform: translateY(0px); opacity: 1; }
+  86% { transform: translateY(-14px); opacity: 0; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes dh-phase-line {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes dh-phase-line-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Número acende quando a linha alcança (substitui o pop) */
+@keyframes dh-phase-pop {
+  from {
+    transform: scale(0.72);
+    opacity: 0.45;
+    background-color: var(--dh-surface);
+    color: var(--dh-text-muted);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+    background-color: var(--dh-primary);
+    color: var(--dh-on-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-hero-text > .dh-hero-title,
+  .dh-home .dh-hero-photo,
+  .dh-home .dh-badges .dh-badge,
+  .dh-home .dh-panel-count,
+  .dh-home .dh-phases::after { animation: none; transform: none; opacity: 1; }
+  .dh-home .dh-phases::before,
+  .dh-home .dh-phases::after { display: none; }
+  .dh-home .dh-fix-img { animation: none; clip-path: none; transform: none; }
+  @media (min-width: 992px) {
+    .dh-home .dh-panel-shot img { clip-path: none; }
+    .dh-panel-js .dh-home .dh-panel-shot img {
+      clip-path: none; transform: none; transition: none;
+    }
+  }
+}
+@media print {
+  .dh-home .dh-phases::before, .dh-home .dh-phases::after { display: none; }
+  .dh-home .dh-fix-img { clip-path: none; }
+}
+
+/* ---------- Portfólio inteiro vivo no scroll (Douglas 2026-12-28) ----------
+   Reprovou "só o destaque mexe": agora CADA seção responde à rolagem
+   com um verbo próprio, sem repetir o mesmo efeito:
+   header assenta · hero aprofunda (já existia) + brilho foge ·
+   títulos descortinam · número fantasma atravessa · fixados cortam
+   na diagonal (já existia) + número desliza · cards descortinam
+   convergindo dos lados · processo sobe a cortina + linha desenha ·
+   citação cresce e sublinha · sobre converge dos dois lados ·
+   contato sobe em cascata · rodapé atravessa na horizontal.
+   Tudo scrub (animation-timeline): mexe ENQUANTO rola, nos dois
+   sentidos. Só transform/opacity/clip-path/background-size.
+   Fill backwards nas entradas: depois da faixa, o elemento volta ao
+   estado natural e o hover continua funcionando. Sem suporte a
+   animation-timeline, vale o reveal travado atual. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* header assenta conforme desce */
+    .dh-home .dh-header {
+      animation: dh-header-settle 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 520px;
+    }
+    /* brilho do hero foge em velocidade própria */
+    .dh-home .dh-hero::before {
+      animation: dh-hero-glow 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 900px;
+    }
+    /* redes sociais saem deslizando em cascata */
+    .dh-home .dh-social-row a {
+      animation: dh-social-out 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+    .dh-home .dh-social-row a:nth-child(1) { animation-range: 0px 460px; }
+    .dh-home .dh-social-row a:nth-child(2) { animation-range: 80px 540px; }
+    .dh-home .dh-social-row a:nth-child(3) { animation-range: 160px 620px; }
+  }
+  @supports (animation-timeline: view()) {
+    /* títulos de seção descortinam da esquerda */
+    .dh-home .dh-section-head h2 {
+      animation: dh-title-curtain 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .dh-home .dh-section-head .dh-eyebrow::before {
+      transform-origin: 0% 50%;
+      animation: dh-eyebrow-grow 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .dh-home .dh-section-lead {
+      animation: dh-lead-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    /* fixados: número desliza, chips sobem em cascata */
+    .dh-home .dh-fix-num {
+      animation: dh-fix-num-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .dh-home .dh-fix-item .dh-chip {
+      animation: dh-chip-in 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-fix-item .dh-chip:nth-child(1) { animation-range: entry 20% entry 75%; }
+    .dh-home .dh-fix-item .dh-chip:nth-child(2) { animation-range: entry 30% entry 85%; }
+    .dh-home .dh-fix-item .dh-chip:nth-child(3) { animation-range: entry 40% entry 95%; }
+    .dh-home .dh-fix-item .dh-chip:nth-child(4) { animation-range: entry 50% cover 25%; }
+    /* 02 cards: cortina converge dos lados, corpo sobe por dentro */
+    .dh-home .dh-card {
+      animation: dh-card-curtain-l 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-card:nth-child(even) { animation-name: dh-card-curtain-r; }
+    .dh-home .dh-card-body {
+      animation: dh-card-body-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 15% entry 95%;
+    }
+    .dh-home .dh-card-arte span {
+      animation: dh-arte-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    /* 03 processo: cortina sobe de baixo, chips em cascata */
+    .dh-home .dh-phase {
+      animation: dh-phase-curtain 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-phase .dh-chip {
+      animation: dh-chip-in 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-phase .dh-chip:nth-child(1) { animation-range: entry 25% entry 80%; }
+    .dh-home .dh-phase .dh-chip:nth-child(2) { animation-range: entry 35% entry 90%; }
+    .dh-home .dh-phase .dh-chip:nth-child(3) { animation-range: entry 45% cover 20%; }
+    /* citação cresce e o trecho amarelo ganha sublinhado desenhado */
+    .dh-home .dh-quote {
+      animation: dh-quote-grow 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .dh-home .dh-quote-accent {
+      background-image: linear-gradient(var(--dh-primary), var(--dh-primary));
+      background-repeat: no-repeat;
+      background-position: 0% 100%;
+      background-size: 0% 3px;
+      animation: dh-quote-underline 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+    /* 04 sobre: texto vem da esquerda, skills da direita */
+    .dh-home .dh-about-text p {
+      animation: dh-about-l 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-skill-group {
+      animation: dh-about-r 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-skill-list .dh-badge {
+      animation: dh-badge-pop 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-skill-list .dh-badge:nth-child(1) { animation-range: entry 10% entry 60%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(2) { animation-range: entry 18% entry 68%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(3) { animation-range: entry 26% entry 76%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(4) { animation-range: entry 34% entry 84%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(5) { animation-range: entry 42% entry 92%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(6) { animation-range: entry 50% cover 22%; }
+    .dh-home .dh-skill-list .dh-badge:nth-child(7) { animation-range: entry 58% cover 30%; }
+    /* contato: brilho respira, título descortina de baixo, botões em cascata */
+    .dh-home .dh-closing::before {
+      animation: dh-closing-glow 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .dh-home .dh-closing-title {
+      animation: dh-closing-title 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-closing-lead {
+      animation: dh-lead-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .dh-home .dh-contact-row .dh-btn {
+      animation: dh-contact-in 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-contact-row .dh-btn:nth-child(1) { animation-range: entry 15% entry 70%; }
+    .dh-home .dh-contact-row .dh-btn:nth-child(2) { animation-range: entry 23% entry 78%; }
+    .dh-home .dh-contact-row .dh-btn:nth-child(3) { animation-range: entry 31% entry 86%; }
+    .dh-home .dh-contact-row .dh-btn:nth-child(4) { animation-range: entry 39% entry 94%; }
+    .dh-home .dh-contact-row .dh-btn:nth-child(5) { animation-range: entry 47% cover 20%; }
+    .dh-home .dh-contact-row .dh-btn:nth-child(6) { animation-range: entry 55% cover 28%; }
+    /* legenda do mockup acompanha a saída do hero */
+    .dh-home .dh-mockup-caption {
+      animation: dh-lead-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    /* rodapé: links sobem em cascata */
+    .dh-home .dh-footer-row a {
+      animation: dh-chip-in 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-footer-row a:nth-child(2) { animation-range: entry 0% entry 60%; }
+    .dh-home .dh-footer-row a:nth-child(3) { animation-range: entry 10% entry 70%; }
+    .dh-home .dh-footer-row a:nth-child(4) { animation-range: entry 20% entry 80%; }
+    .dh-home .dh-footer-row a:nth-child(5) { animation-range: entry 30% entry 90%; }
+  }
+}
+@keyframes dh-header-settle {
+  from { background-color: rgb(15 14 18 / 0.72); box-shadow: 0 0 0 rgb(0 0 0 / 0); }
+  to { background-color: rgb(15 14 18 / 0.96); box-shadow: 0 12px 40px rgb(0 0 0 / 0.45); }
+}
+@keyframes dh-hero-glow {
+  from { transform: translate(0px, 0px) scale(1); opacity: 1; }
+  to { transform: translate(120px, -90px) scale(1.18); opacity: 0.45; }
+}
+@keyframes dh-social-out {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(-26px); opacity: 0.25; }
+}
+/* número fantasma atravessa a seção na horizontal (substitui o drift vertical) */
+@keyframes dh-ghost-drift {
+  from { transform: translate(56px, 10px) scale(1.14); opacity: 0.35; }
+  to { transform: translate(-44px, -10px) scale(0.94); opacity: 1; }
+}
+@keyframes dh-title-curtain {
+  from { clip-path: inset(0% 100% 0% 0%); transform: translateX(-28px); opacity: 0.2; }
+  to { clip-path: inset(0% 0% 0% 0%); transform: translateX(0px); opacity: 1; }
+}
+@keyframes dh-eyebrow-grow {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(3.2); }
+}
+@keyframes dh-lead-in {
+  from { transform: translateY(24px); opacity: 0.15; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+@keyframes dh-fix-num-in {
+  from { transform: translateX(-34px); opacity: 0.1; letter-spacing: 8px; }
+  to { transform: translateX(0px); opacity: 1; letter-spacing: 2px; }
+}
+@keyframes dh-chip-in {
+  from { transform: translateY(18px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0px) scale(1); opacity: 1; }
+}
+@keyframes dh-card-curtain-l {
+  from { clip-path: inset(0% 100% 0% 0% round 16px); }
+  to { clip-path: inset(0% 0% 0% 0% round 16px); }
+}
+@keyframes dh-card-curtain-r {
+  from { clip-path: inset(0% 0% 0% 100% round 16px); }
+  to { clip-path: inset(0% 0% 0% 0% round 16px); }
+}
+@keyframes dh-card-body-in {
+  from { transform: translateY(30px); opacity: 0.2; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+@keyframes dh-arte-in {
+  from { transform: scale(1.35); opacity: 0.2; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dh-phase-curtain {
+  from { clip-path: inset(100% 0% 0% 0% round 16px); }
+  to { clip-path: inset(0% 0% 0% 0% round 16px); }
+}
+@keyframes dh-quote-grow {
+  from { transform: scale(0.92); opacity: 0.25; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dh-quote-underline {
+  from { background-size: 0% 3px; }
+  to { background-size: 100% 3px; }
+}
+@keyframes dh-about-l {
+  from { transform: translateX(-44px); opacity: 0.1; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes dh-about-r {
+  from { transform: translateX(44px); opacity: 0.1; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes dh-badge-pop {
+  from { transform: translateY(16px) scale(0.72); opacity: 0; }
+  to { transform: translateY(0px) scale(1); opacity: 1; }
+}
+@keyframes dh-closing-glow {
+  from { transform: translate(-90px, 70px) scale(0.85); opacity: 0.4; }
+  to { transform: translate(70px, -50px) scale(1.15); opacity: 1; }
+}
+@keyframes dh-closing-title {
+  from { clip-path: inset(100% 0% 0% 0%); transform: translateY(36px); opacity: 0.15; }
+  to { clip-path: inset(0% 0% 0% 0%); transform: translateY(0px); opacity: 1; }
+}
+@keyframes dh-contact-in {
+  from { transform: translateY(38px) rotate(-2.4deg); opacity: 0; }
+  to { transform: translateY(0px) rotate(0deg); opacity: 1; }
+}
+/* wordmark atravessa na horizontal (substitui a subida) */
+@keyframes dh-wordmark-drift {
+  from { transform: translateX(72px); opacity: 0.3; }
+  to { transform: translateX(-28px); opacity: 1; }
+}
+@media (max-width: 767px) {
+  /* mobile: metade da amplitude lateral, cortinas iguais */
+  @keyframes dh-about-l {
+    from { transform: translateX(-22px); opacity: 0.1; }
+    to { transform: translateX(0px); opacity: 1; }
+  }
+  @keyframes dh-about-r {
+    from { transform: translateX(22px); opacity: 0.1; }
+    to { transform: translateX(0px); opacity: 1; }
+  }
+  @keyframes dh-title-curtain {
+    from { clip-path: inset(0% 100% 0% 0%); transform: translateX(-14px); opacity: 0.2; }
+    to { clip-path: inset(0% 0% 0% 0%); transform: translateX(0px); opacity: 1; }
+  }
+  @keyframes dh-wordmark-drift {
+    from { transform: translateX(36px); opacity: 0.3; }
+    to { transform: translateX(-14px); opacity: 1; }
+  }
+  @keyframes dh-hero-glow {
+    from { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    to { transform: translate(50px, -40px) scale(1.1); opacity: 0.5; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-header, .dh-home .dh-hero::before, .dh-home .dh-social-row a,
+  .dh-home .dh-section-head h2, .dh-home .dh-section-head .dh-eyebrow::before,
+  .dh-home .dh-section-lead, .dh-home .dh-fix-num, .dh-home .dh-fix-item .dh-chip,
+  .dh-home .dh-card, .dh-home .dh-card-body, .dh-home .dh-card-arte span,
+  .dh-home .dh-phase, .dh-home .dh-phase .dh-chip, .dh-home .dh-quote,
+  .dh-home .dh-quote-accent, .dh-home .dh-about-text p, .dh-home .dh-skill-group,
+  .dh-home .dh-skill-list .dh-badge, .dh-home .dh-closing::before,
+  .dh-home .dh-closing-title, .dh-home .dh-closing-lead,
+  .dh-home .dh-contact-row .dh-btn, .dh-home .dh-mockup-caption,
+  .dh-home .dh-footer-row a {
+    animation: none; transform: none; opacity: 1; clip-path: none;
+  }
+  .dh-home .dh-quote-accent { background-size: 100% 3px; }
+}
+@media print {
+  .dh-home .dh-card, .dh-home .dh-phase, .dh-home .dh-section-head h2,
+  .dh-home .dh-closing-title { clip-path: none; }
+}
+
+/* ---------- Foco de teclado sempre visível (jurídico/RH 2026-12-28) ----------
+   Elemento animado pelo scroll que recebe foco (ou contém o foco)
+   cancela clip/opacity/transform na hora: o Tab nunca pousa em algo
+   invisível nem com o contorno cortado (WCAG 2.4.7). Vale também
+   para as redes sociais, que terminam a saída em opacity 0.25:
+   ao foco, voltam a 1. O contorno é o :focus-visible global. */
+.dh-home :is(.dh-header, .dh-hero-text, .dh-hero-text > *, .dh-social-row a,
+  .dh-section-head, .dh-fix-item, .dh-card, .dh-phase, .dh-quote,
+  .dh-about-text, .dh-skill-group, .dh-closing, .dh-contact-row .dh-btn,
+  .dh-footer-row a, .dh-reveal):focus-within,
+.dh-home :is(.dh-hero-text, .dh-section-head, .dh-fix-item, .dh-card,
+  .dh-phase, .dh-closing):focus-within
+  :is(.dh-social-row a, .dh-btn, .dh-badge, .dh-section-lead, .dh-fix-num,
+  .dh-fix-img, .dh-chip, .dh-card-body, .dh-card-img, .dh-card-arte span,
+  .dh-phase-num, .dh-closing-title, .dh-closing-lead) {
+  animation: none; clip-path: none; opacity: 1; transform: none;
+  transition: none;
+}
+/* reveal ainda não disparado também abre inteiro ao receber foco */
+.dh-reveal-js .dh-home .dh-reveal:focus-within,
+.dh-reveal-js .dh-home .dh-card.dh-reveal:focus-within,
+.dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal:focus-within {
+  animation: none; clip-path: none; opacity: 1; transform: none;
+  transition: none;
+}
+@media (min-width: 768px) {
+  /* card par mantém o escalonamento do layout, sem o estado de entrada */
+  .dh-home .dh-card:nth-child(even):focus-within,
+  .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal:focus-within {
+    transform: translateY(56px);
+  }
+}
+
+/* ---------- Impressão: nenhum estado de meio de animação no papel ---------- */
+@media print {
+  .dh-home :is(.dh-header, .dh-hero-text, .dh-hero-text > *, .dh-hero-photo,
+    .dh-badges .dh-badge, .dh-social-row a, .dh-section-head h2,
+    .dh-section-lead, .dh-fix-item, .dh-fix-num, .dh-fix-img,
+    .dh-fix-item .dh-chip, .dh-card, .dh-card-body, .dh-card-img,
+    .dh-card-arte span, .dh-phase, .dh-phase-num, .dh-phase .dh-chip,
+    .dh-quote, .dh-quote-accent, .dh-about-text p, .dh-skill-group,
+    .dh-skill-list .dh-badge, .dh-closing-title, .dh-closing-lead,
+    .dh-contact-row .dh-btn, .dh-mockup-caption, .dh-mockup-wrap,
+    .dh-wordmark, .dh-footer-row a) {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+    transition: none;
+  }
+  .dh-reveal-js .dh-home .dh-reveal,
+  .dh-reveal-js .dh-home .dh-card.dh-reveal,
+  .dh-reveal-js .dh-home .dh-card:nth-child(even).dh-reveal {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+    transition: none;
+  }
+  .dh-home .dh-hero::before, .dh-home .dh-closing::before,
+  .dh-home .dh-section-head::after,
+  .dh-home .dh-section-head .dh-eyebrow::before,
+  .dh-home .dh-hero-photo-frame::before,
+  .dh-home .dh-phases::before, .dh-home .dh-phases::after { display: none; }
+  .dh-home .dh-quote-accent { background-size: 100% 3px; }
+}
+
+/* ---------- Reforço início/meio/final (Douglas 2026-12-28) ----------
+   Gostou e pediu mais, sem repetir efeito: cada elemento novo tem
+   verbo próprio. Início: ponto de status abre o anel, acento do
+   título varre brilho, descrição sai para a direita sublinhando o
+   forte, foto aproxima devagar, pontos do navegador acendem em
+   sequência. Meio: divisória de seção desenha, nome do card
+   sublinha, título da fase desentorta, título de skill ganha
+   marcador que cresce. Final: eyebrow espaça as letras, lead abre
+   em círculo, fileira de contato desentorta em perspectiva, ponto
+   do wordmark cresce. Scrub, só transform/opacity/clip/background. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .dh-home .dh-status-dot {
+      animation: dh-status-ring 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 520px;
+    }
+    .dh-home .dh-hero-title-accent {
+      background-image: linear-gradient(100deg, var(--dh-primary-on-dark) 38%, #fff3b0 50%, var(--dh-primary-on-dark) 62%);
+      background-size: 240% 100%;
+      background-position: 110% 0%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: dh-accent-shine 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 700px;
+    }
+    /* descrição: mantém a entrada em cascata e sai para a direita */
+    .dh-home .dh-hero-text > .dh-hero-note {
+      animation: dh-hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+        dh-note-out 1ms linear both;
+      animation-delay: 420ms, 0ms;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 60px 640px;
+    }
+    .dh-home .dh-hero-note strong {
+      background-image: linear-gradient(var(--dh-primary), var(--dh-primary));
+      background-repeat: no-repeat;
+      background-position: 0% 100%;
+      background-size: 0% 2px;
+      animation: dh-note-underline 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 480px;
+    }
+    .dh-home .dh-hero-photo-frame img {
+      animation: dh-photo-zoom 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .dh-home .dh-browser-dots span {
+      animation: dh-dot-light 1ms linear backwards;
+      animation-timeline: view();
+    }
+    .dh-home .dh-browser-dots span:nth-child(1) { animation-range: entry 20% entry 55%; }
+    .dh-home .dh-browser-dots span:nth-child(2) { animation-range: entry 35% entry 70%; }
+    .dh-home .dh-browser-dots span:nth-child(3) { animation-range: entry 50% entry 85%; }
+    /* divisória entre seções desenha da esquerda */
+    .dh-home .dh-section { position: relative; }
+    .dh-home .dh-section:not(.dh-closing)::before {
+      content: "";
+      position: absolute;
+      top: 0px; left: 0px; right: 0px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dh-primary) 50%, transparent);
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      animation: dh-divider-draw 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .dh-home .dh-card-name {
+      background-image: linear-gradient(var(--dh-primary), var(--dh-primary));
+      background-repeat: no-repeat;
+      background-position: 0% 100%;
+      background-size: 0% 3px;
+      animation: dh-card-name-underline 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 40%;
+    }
+    .dh-home .dh-phase-title {
+      transform-origin: 0% 100%;
+      animation: dh-phase-title-settle 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .dh-home .dh-skill-title {
+      background-image: linear-gradient(var(--dh-primary), var(--dh-primary));
+      background-repeat: no-repeat;
+      background-position: 0% 100%;
+      background-size: 0% 2px;
+      animation: dh-skill-title-mark 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 95%;
+    }
+    /* final */
+    .dh-home .dh-closing .dh-eyebrow {
+      animation: dh-closing-eyebrow 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .dh-home .dh-closing-lead {
+      animation: dh-closing-lead-circle 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 90%;
+    }
+    .dh-home .dh-contact-row {
+      transform-origin: 50% 0%;
+      animation: dh-contact-tilt 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    .dh-home .dh-footer-copy {
+      animation: dh-footer-copy-settle 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .dh-home .dh-wordmark-dot {
+      display: inline-block;
+      animation: dh-wordmark-dot-grow 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 70%;
+    }
+  }
+}
+@keyframes dh-status-ring {
+  from { transform: scale(1); box-shadow: 0 0 0 4px rgb(74 222 128 / 0.18); }
+  to { transform: scale(1.35); box-shadow: 0 0 0 12px rgb(74 222 128 / 0); }
+}
+@keyframes dh-accent-shine {
+  from { background-position: 110% 0%; }
+  to { background-position: -30% 0%; }
+}
+@keyframes dh-note-out {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(38px); opacity: 0.35; }
+}
+@keyframes dh-note-underline {
+  from { background-size: 0% 2px; }
+  to { background-size: 100% 2px; }
+}
+@keyframes dh-photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+@keyframes dh-dot-light {
+  from { transform: scale(0.4); opacity: 0.25; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dh-divider-draw {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes dh-card-name-underline {
+  from { background-size: 0% 3px; }
+  to { background-size: 100% 3px; }
+}
+@keyframes dh-phase-title-settle {
+  from { transform: skewX(-7deg) translateX(14px); opacity: 0.3; }
+  to { transform: skewX(0deg) translateX(0px); opacity: 1; }
+}
+@keyframes dh-skill-title-mark {
+  from { background-size: 0% 2px; }
+  to { background-size: 56px 2px; }
+}
+@keyframes dh-closing-eyebrow {
+  from { letter-spacing: 10px; opacity: 0.2; }
+  to { letter-spacing: 2px; opacity: 1; }
+}
+@keyframes dh-closing-lead-circle {
+  from { clip-path: circle(0% at 50% 50%); opacity: 0.2; }
+  to { clip-path: circle(78% at 50% 50%); opacity: 1; }
+}
+@keyframes dh-contact-tilt {
+  from { transform: perspective(1100px) rotateX(14deg) translateY(26px); opacity: 0.3; }
+  to { transform: perspective(1100px) rotateX(0deg) translateY(0px); opacity: 1; }
+}
+@keyframes dh-footer-copy-settle {
+  from { letter-spacing: 3px; opacity: 0.25; }
+  to { letter-spacing: 0px; opacity: 1; }
+}
+@keyframes dh-wordmark-dot-grow {
+  from { transform: scale(0.3); }
+  to { transform: scale(1.25); }
+}
+@media (max-width: 767px) {
+  @keyframes dh-note-out {
+    from { transform: translateX(0px); opacity: 1; }
+    to { transform: translateX(18px); opacity: 0.45; }
+  }
+  @keyframes dh-closing-eyebrow {
+    from { letter-spacing: 6px; opacity: 0.2; }
+    to { letter-spacing: 2px; opacity: 1; }
+  }
+}
+/* foco continua soberano sobre o reforço */
+.dh-home .dh-contact-row:focus-within,
+.dh-home .dh-hero-text > .dh-hero-note:focus-within {
+  animation: none; clip-path: none; opacity: 1; transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-status-dot, .dh-home .dh-hero-title-accent,
+  .dh-home .dh-hero-text > .dh-hero-note, .dh-home .dh-hero-note strong,
+  .dh-home .dh-hero-photo-frame img, .dh-home .dh-browser-dots span,
+  .dh-home .dh-card-name, .dh-home .dh-phase-title, .dh-home .dh-skill-title,
+  .dh-home .dh-closing .dh-eyebrow, .dh-home .dh-closing-lead,
+  .dh-home .dh-contact-row, .dh-home .dh-footer-copy,
+  .dh-home .dh-wordmark-dot {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+  }
+  .dh-home .dh-section::before { display: none; }
+  .dh-home .dh-hero-title-accent {
+    background-image: none; -webkit-text-fill-color: currentColor;
+  }
+  .dh-home .dh-hero-note strong, .dh-home .dh-card-name,
+  .dh-home .dh-skill-title { background-size: 100% 2px; }
+}
+@media print {
+  .dh-home .dh-status-dot, .dh-home .dh-hero-title-accent,
+  .dh-home .dh-hero-text > .dh-hero-note, .dh-home .dh-hero-note strong,
+  .dh-home .dh-hero-photo-frame img, .dh-home .dh-browser-dots span,
+  .dh-home .dh-card-name, .dh-home .dh-phase-title, .dh-home .dh-skill-title,
+  .dh-home .dh-closing .dh-eyebrow, .dh-home .dh-closing-lead,
+  .dh-home .dh-contact-row, .dh-home .dh-footer-copy,
+  .dh-home .dh-wordmark-dot {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+  }
+  .dh-home .dh-section::before { display: none; }
+  .dh-home .dh-hero-title-accent {
+    background-image: none; -webkit-text-fill-color: currentColor;
+  }
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .dh-home .dh-hero-title-accent {
+    background-image: none; -webkit-text-fill-color: currentColor; animation: none;
+  }
+}
+
+/* ---------- Correção mobile + início/final (Douglas 2026-12-29) ----------
+   Julgamento: PC ~80, mobile ~8. Causa (tribunal): amplitudes do
+   celular cortadas pela metade e ranges "entry" diluídos em
+   elementos altos empilhados — o movimento acontecia devagar demais
+   para ser visto. Correção: no mobile a amplitude é MAIOR que a do
+   PC (tela estreita pede gesto largo) e os ranges viram "cover"
+   curtos, para cada elemento mexer de verdade enquanto atravessa a
+   tela. Início e final ganham reforço nos dois tamanhos. Cada seção
+   mantém verbo próprio, sem repetir o mesmo efeito. Só transform/
+   opacity/clip-path/background; sem pin, sem hijack, sem biblioteca.
+   Foco de teclado, reduced-motion e print são repostos no fim. */
+
+/* Início menos cru: segundo brilho no canto oposto + moldura deslocada */
+.dh-home .dh-hero::after {
+  content: ""; position: absolute; left: -260px; bottom: -320px;
+  width: 640px; height: 560px; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 204 0 / 0.14), rgb(255 204 0 / 0) 72%);
+}
+.dh-home .dh-hero-title-accent { text-shadow: 0 0 42px rgb(255 204 0 / 0.28); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* segundo brilho sobe contra o primeiro */
+    .dh-home .dh-hero::after {
+      animation: dh-hero-glow-b 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 1100px;
+    }
+    /* nome e acento se separam ao rolar (divergência) */
+    .dh-home .dh-hero-title-line {
+      animation: dh-title-line-out 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+    .dh-home .dh-hero-title-accent {
+      animation: dh-accent-shine 1ms linear both, dh-accent-out 1ms linear both;
+      animation-timeline: scroll(root block), scroll(root block);
+      animation-range: 0px 700px, 0px 760px;
+    }
+    /* pílula de status desliza, eyebrow espaça, CTAs divergem */
+    .dh-home .dh-hero-text > .dh-status {
+      animation: dh-hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+        dh-status-out 1ms linear both;
+      animation-delay: 60ms, 0ms;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 640px;
+    }
+    .dh-home .dh-hero-text > .dh-eyebrow {
+      animation: dh-hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+        dh-eyebrow-out 1ms linear both;
+      animation-delay: 160ms, 0ms;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 680px;
+    }
+    .dh-home .dh-cta-row .dh-btn {
+      animation: dh-cta-out 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+    .dh-home .dh-cta-row .dh-btn:nth-child(1) { animation-range: 0px 720px; }
+    .dh-home .dh-cta-row .dh-btn:nth-child(2) { animation-name: dh-cta-out-r; animation-range: 90px 810px; }
+    /* moldura da foto descola do deslocamento, legenda acompanha */
+    .dh-home .dh-hero-photo::after {
+      animation: dh-frame-offset 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 820px;
+    }
+    .dh-home .dh-hero-photo figcaption {
+      animation: dh-caption-out 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 820px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    /* mockup: navegador inteiro entra inclinando, URL desliza */
+    .dh-home .dh-browser {
+      transform-origin: 50% 100%;
+      animation: dh-browser-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 42%;
+    }
+    .dh-home .dh-browser-url {
+      animation: dh-url-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: cover 4% cover 40%;
+    }
+    .dh-home .dh-mockup-caption {
+      animation-range: cover 0% cover 38%;
+    }
+    /* final mais forte: fechamento inteiro cresce, título maior gesto */
+    .dh-home .dh-closing-inner {
+      animation: dh-closing-inner-grow 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .dh-home .dh-footer {
+      animation: dh-footer-in 1ms linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes dh-hero-glow-b {
+  from { transform: translate(0px, 0px) scale(0.9); opacity: 0.55; }
+  to { transform: translate(150px, -170px) scale(1.22); opacity: 1; }
+}
+@keyframes dh-title-line-out {
+  from { transform: translateX(0px); }
+  to { transform: translateX(-44px); }
+}
+@keyframes dh-accent-out {
+  from { transform: translateX(0px); }
+  to { transform: translateX(38px); }
+}
+@keyframes dh-status-out {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(34px); opacity: 0.35; }
+}
+@keyframes dh-eyebrow-out {
+  from { transform: translateX(0px); letter-spacing: 2px; opacity: 1; }
+  to { transform: translateX(-30px); letter-spacing: 7px; opacity: 0.3; }
+}
+@keyframes dh-cta-out {
+  from { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+  to { transform: translate(-36px, -26px) rotate(-2.6deg); opacity: 0.3; }
+}
+@keyframes dh-cta-out-r {
+  from { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+  to { transform: translate(36px, -26px) rotate(2.6deg); opacity: 0.3; }
+}
+@keyframes dh-frame-offset {
+  from { transform: translate(14px, 14px); opacity: 1; }
+  to { transform: translate(24px, 24px); opacity: 0.55; }
+}
+@keyframes dh-caption-out {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(26px); opacity: 0.4; }
+}
+@keyframes dh-browser-in {
+  from { transform: perspective(1200px) rotateX(13deg) translateY(64px) scale(0.94); opacity: 0.25; }
+  to { transform: perspective(1200px) rotateX(0deg) translateY(0px) scale(1); opacity: 1; }
+}
+@keyframes dh-url-in {
+  from { transform: translateX(46px); opacity: 0.15; letter-spacing: 3px; }
+  to { transform: translateX(0px); opacity: 1; letter-spacing: 0px; }
+}
+@keyframes dh-closing-inner-grow {
+  from { transform: scale(0.93) translateY(38px); opacity: 0.35; }
+  to { transform: scale(1) translateY(0px); opacity: 1; }
+}
+@keyframes dh-footer-in {
+  from { transform: translateY(46px); opacity: 0.2; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+
+/* ================= MOBILE: gesto largo, range curto ================= */
+@media (max-width: 991px) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      /* hero empilhado é alto: ranges acompanham a altura real */
+      .dh-home .dh-hero-text { animation-range: 0px 1050px; }
+      .dh-home .dh-hero-text > .dh-hero-title { animation-range: normal, 0px 980px; }
+      .dh-home .dh-hero-photo { animation-range: normal, 0px 1150px; }
+      .dh-home .dh-hero-photo-frame img { animation-range: 0px 1150px; }
+      .dh-home .dh-hero-text > .dh-hero-note { animation-range: normal, 40px 920px; }
+      .dh-home .dh-hero-note strong { animation-range: 0px 760px; }
+      .dh-home .dh-hero-title-line { animation-range: 0px 980px; }
+      .dh-home .dh-hero-title-accent { animation-range: 0px 900px, 0px 980px; }
+      .dh-home .dh-hero-text > .dh-status { animation-range: normal, 0px 860px; }
+      .dh-home .dh-hero-text > .dh-eyebrow { animation-range: normal, 0px 900px; }
+      .dh-home .dh-hero::before { animation-range: 0px 1200px; }
+      .dh-home .dh-hero::after { animation-range: 0px 1400px; }
+      .dh-home .dh-badges .dh-badge:nth-child(1) { animation-range: 0px 700px; }
+      .dh-home .dh-badges .dh-badge:nth-child(2) { animation-range: 70px 770px; }
+      .dh-home .dh-badges .dh-badge:nth-child(3) { animation-range: 140px 840px; }
+      .dh-home .dh-badges .dh-badge:nth-child(4) { animation-range: 210px 910px; }
+      .dh-home .dh-badges .dh-badge:nth-child(5) { animation-range: 280px 980px; }
+      .dh-home .dh-badges .dh-badge:nth-child(6) { animation-range: 350px 1050px; }
+      .dh-home .dh-badges .dh-badge:nth-child(7) { animation-range: 420px 1120px; }
+      .dh-home .dh-badges .dh-badge:nth-child(8) { animation-range: 490px 1190px; }
+      .dh-home .dh-cta-row .dh-btn:nth-child(1) { animation-range: 0px 980px; }
+      .dh-home .dh-cta-row .dh-btn:nth-child(2) { animation-range: 110px 1090px; }
+      .dh-home .dh-social-row a:nth-child(1) { animation-range: 0px 760px; }
+      .dh-home .dh-social-row a:nth-child(2) { animation-range: 100px 860px; }
+      .dh-home .dh-social-row a:nth-child(3) { animation-range: 200px 960px; }
+      .dh-home .dh-hero-photo::after { animation-range: 0px 1150px; }
+      .dh-home .dh-hero-photo figcaption { animation-range: 0px 1150px; }
+      .dh-home .dh-status-dot { animation-range: 0px 820px; }
+    }
+    @supports (animation-timeline: view()) {
+      /* ranges cover curtos: mexe enquanto atravessa a tela */
+      .dh-home .dh-section-head h2 { animation-range: cover 0% cover 40%; }
+      .dh-home .dh-section-head .dh-eyebrow::before { animation-range: cover 0% cover 36%; }
+      .dh-home .dh-section-lead { animation-range: cover 2% cover 42%; }
+      .dh-home .dh-section-head::after { animation-range: cover 0% cover 100%; }
+      .dh-home .dh-section:not(.dh-closing)::before { animation-range: cover 0% cover 34%; }
+      /* fixados: item inteiro entra alternando lado, nome e descrição junto */
+      .dh-home .dh-fix-item {
+        animation: dh-m-fix-in-l 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 0% cover 44%;
+      }
+      .dh-home .dh-fix-item:nth-child(even) { animation-name: dh-m-fix-in-r; }
+      .dh-home .dh-fix-num { animation-range: cover 0% cover 40%; }
+      .dh-home .dh-fix-name {
+        animation: dh-m-fix-name 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 4% cover 44%;
+      }
+      .dh-home .dh-fix-desc {
+        animation: dh-m-fix-desc 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 8% cover 48%;
+      }
+      .dh-home .dh-fix-img { animation-range: cover 0% cover 62%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(1) { animation-range: cover 10% cover 46%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(2) { animation-range: cover 16% cover 52%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(3) { animation-range: cover 22% cover 58%; }
+      .dh-home .dh-fix-item .dh-chip:nth-child(4) { animation-range: cover 28% cover 64%; }
+      .dh-home .dh-fix-links a {
+        animation: dh-m-link-in 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 14% cover 50%;
+      }
+      /* cards: cortina + deslocamento + rotação, corpo e arte fortes */
+      .dh-home .dh-card { animation-range: cover 0% cover 44%; }
+      .dh-home .dh-card-body { animation-range: cover 6% cover 48%; }
+      .dh-home .dh-card-arte span { animation-range: cover 0% cover 42%; }
+      .dh-home .dh-card-name { animation-range: cover 12% cover 52%; }
+      .dh-home .dh-card-desc {
+        animation: dh-m-card-desc 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 10% cover 50%;
+      }
+      .dh-home .dh-card-links a {
+        animation: dh-m-link-in 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 16% cover 54%;
+      }
+      .dh-home .dh-card .dh-chip {
+        animation: dh-chip-in 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 14% cover 52%;
+      }
+      /* processo: fase entra alternando, número estoura, título desentorta */
+      .dh-home .dh-phase { animation-range: cover 0% cover 44%; }
+      .dh-home .dh-phase:nth-child(even) { animation-name: dh-m-phase-in-r; }
+      .dh-home .dh-phase-num { animation-range: cover 0% cover 42%; }
+      .dh-home .dh-phase-title { animation-range: cover 4% cover 46%; }
+      .dh-home .dh-phase-desc {
+        animation: dh-m-card-desc 1ms linear backwards;
+        animation-timeline: view();
+        animation-range: cover 8% cover 48%;
+      }
+      .dh-home .dh-phase .dh-chip:nth-child(1) { animation-range: cover 12% cover 48%; }
+      .dh-home .dh-phase .dh-chip:nth-child(2) { animation-range: cover 18% cover 54%; }
+      .dh-home .dh-phase .dh-chip:nth-child(3) { animation-range: cover 24% cover 60%; }
+      .dh-home .dh-phases::after { animation-range: cover 0% cover 78%; }
+      /* citação gira crescendo, sublinhado desenha */
+      .dh-home .dh-quote { animation-range: cover 0% cover 50%; }
+      .dh-home .dh-quote-accent { animation-range: cover 16% cover 58%; }
+      /* sobre converge largo, badges estouram alternando rotação */
+      .dh-home .dh-about-text p { animation-range: cover 0% cover 44%; }
+      .dh-home .dh-skill-group { animation-range: cover 0% cover 44%; }
+      .dh-home .dh-skill-title { animation-range: cover 6% cover 46%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(1) { animation-range: cover 6% cover 40%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(2) { animation-range: cover 12% cover 46%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(3) { animation-range: cover 18% cover 52%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(4) { animation-range: cover 24% cover 58%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(5) { animation-range: cover 30% cover 64%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(6) { animation-range: cover 36% cover 70%; }
+      .dh-home .dh-skill-list .dh-badge:nth-child(7) { animation-range: cover 42% cover 76%; }
+      /* final: título, lead, botões um por linha subindo girando */
+      .dh-home .dh-closing-title { animation-range: entry 0% cover 34%; }
+      .dh-home .dh-closing .dh-eyebrow { animation-range: entry 0% cover 26%; }
+      .dh-home .dh-closing-lead { animation-range: entry 5% cover 32%; }
+      .dh-home .dh-contact-row { animation-range: entry 0% entry 95%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(1) { animation-range: entry 0% cover 30%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(2) { animation-range: entry 0% cover 32%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(3) { animation-range: entry 0% cover 34%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(4) { animation-range: entry 0% cover 36%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(5) { animation-range: entry 0% cover 38%; }
+      .dh-home .dh-contact-row .dh-btn:nth-child(6) { animation-range: entry 0% cover 40%; }
+      .dh-home .dh-closing::before { animation-range: cover 0% cover 100%; }
+      /* rodapé atravessa largo, links alternam */
+      .dh-home .dh-wordmark { animation-range: entry 0% cover 22%; }
+      .dh-home .dh-wordmark-dot { animation-range: entry 0% cover 24%; }
+      .dh-home .dh-footer-copy { animation-range: entry 0% cover 26%; }
+      .dh-home .dh-footer-row a:nth-child(2) { animation-range: entry 0% cover 26%; }
+      .dh-home .dh-footer-row a:nth-child(3) { animation-range: entry 0% cover 28%; }
+      .dh-home .dh-footer-row a:nth-child(4) { animation-range: entry 0% cover 30%; }
+      .dh-home .dh-footer-row a:nth-child(5) { animation-range: entry 0% cover 32%; }
+      .dh-home .dh-browser { animation-range: cover 0% cover 46%; }
+      .dh-home .dh-browser-dots span:nth-child(1) { animation-range: cover 6% cover 36%; }
+      .dh-home .dh-browser-dots span:nth-child(2) { animation-range: cover 14% cover 44%; }
+      .dh-home .dh-browser-dots span:nth-child(3) { animation-range: cover 22% cover 52%; }
+    }
+  }
+  /* amplitudes mobile MAIORES que as do PC */
+  @keyframes dh-hero-title-depth {
+    from { transform: translateY(0px) rotate(0deg); opacity: 1; }
+    to { transform: translateY(-88px) rotate(-1.4deg); opacity: 0.32; }
+  }
+  @keyframes dh-hero-photo-depth {
+    from { transform: translateY(0px) rotate(0deg) scale(1); }
+    to { transform: translateY(58px) rotate(1.8deg) scale(0.955); }
+  }
+  @keyframes dh-photo-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.17); }
+  }
+  @keyframes dh-note-out {
+    from { transform: translateX(0px); opacity: 1; }
+    to { transform: translateX(66px); opacity: 0.28; }
+  }
+  @keyframes dh-title-line-out {
+    from { transform: translateX(0px); }
+    to { transform: translateX(-58px); }
+  }
+  @keyframes dh-accent-out {
+    from { transform: translateX(0px); }
+    to { transform: translateX(52px); }
+  }
+  @keyframes dh-status-out {
+    from { transform: translateX(0px); opacity: 1; }
+    to { transform: translateX(48px); opacity: 0.3; }
+  }
+  @keyframes dh-eyebrow-out {
+    from { transform: translateX(0px) scaleX(1); opacity: 1; }
+    to { transform: translateX(-42px) scaleX(1.18); opacity: 0.28; }
+  }
+  @keyframes dh-chip-out {
+    from { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+    to { transform: translateY(-48px) rotate(-5deg) scale(0.8); opacity: 0.22; }
+  }
+  @keyframes dh-cta-out {
+    from { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+    to { transform: translate(-52px, -34px) rotate(-4deg); opacity: 0.25; }
+  }
+  @keyframes dh-cta-out-r {
+    from { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+    to { transform: translate(52px, -34px) rotate(4deg); opacity: 0.25; }
+  }
+  @keyframes dh-social-out {
+    from { transform: translateX(0px); opacity: 1; }
+    to { transform: translateX(-56px); opacity: 0.22; }
+  }
+  @keyframes dh-hero-glow {
+    from { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    to { transform: translate(90px, -110px) scale(1.28); opacity: 0.4; }
+  }
+  @keyframes dh-hero-glow-b {
+    from { transform: translate(0px, 0px) scale(0.85); opacity: 0.5; }
+    to { transform: translate(190px, -230px) scale(1.35); opacity: 1; }
+  }
+  @keyframes dh-frame-offset {
+    from { transform: translate(10px, 10px); opacity: 1; }
+    to { transform: translate(18px, 18px); opacity: 0.55; }
+  }
+  @keyframes dh-caption-out {
+    from { transform: translateX(0px); opacity: 1; }
+    to { transform: translateX(44px); opacity: 0.35; }
+  }
+  @keyframes dh-mockup-drift {
+    from { transform: translateY(30px) rotate(-1.2deg) scale(0.97); }
+    to { transform: translateY(-22px) rotate(1.2deg) scale(1.01); }
+  }
+  @keyframes dh-title-curtain {
+    from { clip-path: inset(0% 100% 0% 0%); transform: translateX(-58px) rotate(-1.6deg); opacity: 0.12; }
+    to { clip-path: inset(0% 0% 0% 0%); transform: translateX(0px) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-lead-in {
+    from { transform: translateY(52px); opacity: 0.08; }
+    to { transform: translateY(0px); opacity: 1; }
+  }
+  @keyframes dh-ghost-drift {
+    from { transform: translate(96px, 18px) scale(1.24); opacity: 0.3; }
+    to { transform: translate(-72px, -18px) scale(0.9); opacity: 1; }
+  }
+  @keyframes dh-fix-num-in {
+    from { transform: translateX(-64px) scale(0.7); opacity: 0.05; }
+    to { transform: translateX(0px) scale(1); opacity: 1; }
+  }
+  @keyframes dh-fix-img-wipe {
+    0% { clip-path: polygon(0% 0%, 0% 0%, -34% 100%, -34% 100%); transform: translateY(-26px) scale(1.18); }
+    55% { clip-path: polygon(0% 0%, 134% 0%, 100% 100%, 0% 100%); transform: translateY(0px) scale(1.14); }
+    100% { clip-path: polygon(0% 0%, 134% 0%, 100% 100%, 0% 100%); transform: translateY(26px) scale(1.18); }
+  }
+  @keyframes dh-chip-in {
+    from { transform: translateY(38px) rotate(-6deg) scale(0.72); opacity: 0; }
+    to { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes dh-card-curtain-l {
+    from { clip-path: inset(0% 100% 0% 0% round 16px); transform: translateX(-54px) rotate(-2.2deg) scale(0.94); opacity: 0.25; }
+    to { clip-path: inset(0% 0% 0% 0% round 16px); transform: translateX(0px) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes dh-card-curtain-r {
+    from { clip-path: inset(0% 0% 0% 100% round 16px); transform: translateX(54px) rotate(2.2deg) scale(0.94); opacity: 0.25; }
+    to { clip-path: inset(0% 0% 0% 0% round 16px); transform: translateX(0px) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes dh-card-body-in {
+    from { transform: translateY(58px); opacity: 0.1; }
+    to { transform: translateY(0px); opacity: 1; }
+  }
+  @keyframes dh-arte-in {
+    from { transform: scale(1.65) rotate(-7deg); opacity: 0.12; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-phase-curtain {
+    from { clip-path: inset(100% 0% 0% 0% round 16px); transform: translateX(-48px) rotate(-2deg); opacity: 0.2; }
+    to { clip-path: inset(0% 0% 0% 0% round 16px); transform: translateX(0px) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-phase-pop {
+    from { transform: scale(0.45) rotate(-24deg); opacity: 0.3; background-color: var(--dh-surface); color: var(--dh-text-muted); }
+    to { transform: scale(1) rotate(0deg); opacity: 1; background-color: var(--dh-primary); color: var(--dh-on-primary); }
+  }
+  @keyframes dh-phase-title-settle {
+    from { transform: skewX(-13deg) translateX(30px); opacity: 0.15; }
+    to { transform: skewX(0deg) translateX(0px); opacity: 1; }
+  }
+  @keyframes dh-quote-grow {
+    from { transform: scale(0.8) rotate(-2.4deg); opacity: 0.12; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-about-l {
+    from { transform: translateX(-76px) rotate(-1.4deg); opacity: 0.05; }
+    to { transform: translateX(0px) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-about-r {
+    from { transform: translateX(76px) rotate(1.4deg); opacity: 0.05; }
+    to { transform: translateX(0px) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-badge-pop {
+    from { transform: translateY(40px) rotate(-9deg) scale(0.52); opacity: 0; }
+    to { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes dh-closing-title {
+    from { clip-path: inset(100% 0% 0% 0%); transform: translateY(76px) rotate(-2deg); opacity: 0.08; }
+    to { clip-path: inset(0% 0% 0% 0%); transform: translateY(0px) rotate(0deg); opacity: 1; }
+  }
+  @keyframes dh-closing-eyebrow {
+    from { opacity: 0.1; transform: translateX(-34px) scaleX(1.35); }
+    to { opacity: 1; transform: translateX(0px) scaleX(1); }
+  }
+  @keyframes dh-contact-in {
+    from { transform: translateY(76px) rotate(-5deg) scale(0.86); opacity: 0; }
+    to { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes dh-contact-tilt {
+    from { transform: perspective(900px) rotateX(24deg) translateY(48px); opacity: 0.2; }
+    to { transform: perspective(900px) rotateX(0deg) translateY(0px); opacity: 1; }
+  }
+  @keyframes dh-closing-glow {
+    from { transform: translate(-140px, 110px) scale(0.75); opacity: 0.35; }
+    to { transform: translate(110px, -80px) scale(1.3); opacity: 1; }
+  }
+  @keyframes dh-wordmark-drift {
+    from { transform: translateX(84px) scale(1.12); opacity: 0.22; }
+    to { transform: translateX(-14px) scale(1); opacity: 1; }
+  }
+  @keyframes dh-footer-copy-settle {
+    from { opacity: 0.15; transform: translateY(30px) scaleX(1.12); }
+    to { opacity: 1; transform: translateY(0px) scaleX(1); }
+  }
+  @keyframes dh-browser-in {
+    from { transform: perspective(900px) rotateX(19deg) rotate(-2deg) translateY(92px) scale(0.9); opacity: 0.18; }
+    to { transform: perspective(900px) rotateX(0deg) rotate(0deg) translateY(0px) scale(1); opacity: 1; }
+  }
+  @keyframes dh-img-parallax {
+    from { transform: translateY(-22px) scale(1.2); }
+    to { transform: translateY(22px) scale(1.2); }
+  }
+}
+@keyframes dh-m-fix-in-l {
+  from { transform: translateX(-62px) rotate(-1.8deg); opacity: 0.12; }
+  to { transform: translateX(0px) rotate(0deg); opacity: 1; }
+}
+@keyframes dh-m-fix-in-r {
+  from { transform: translateX(62px) rotate(1.8deg); opacity: 0.12; }
+  to { transform: translateX(0px) rotate(0deg); opacity: 1; }
+}
+@keyframes dh-m-fix-name {
+  from { transform: translateX(-44px) scaleX(1.06); opacity: 0.1; }
+  to { transform: translateX(0px) scaleX(1); opacity: 1; }
+}
+@keyframes dh-m-fix-desc {
+  from { transform: translateY(44px); opacity: 0.08; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+@keyframes dh-m-card-desc {
+  from { transform: translateY(40px); opacity: 0.08; }
+  to { transform: translateY(0px); opacity: 1; }
+}
+@keyframes dh-m-link-in {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes dh-m-phase-in-r {
+  from { clip-path: inset(100% 0% 0% 0% round 16px); transform: translateX(48px) rotate(2deg); opacity: 0.2; }
+  to { clip-path: inset(0% 0% 0% 0% round 16px); transform: translateX(0px) rotate(0deg); opacity: 1; }
+}
+
+/* foco soberano também sobre a camada nova */
+.dh-home :is(.dh-cta-row .dh-btn, .dh-fix-links a, .dh-card-links a,
+  .dh-closing-inner, .dh-footer):focus-within,
+.dh-home :is(.dh-hero-text, .dh-fix-item, .dh-card, .dh-phase,
+  .dh-closing, .dh-footer):focus-within
+  :is(.dh-status, .dh-eyebrow, .dh-hero-title-line, .dh-hero-title-accent,
+  .dh-fix-name, .dh-fix-desc, .dh-card-desc, .dh-phase-desc) {
+  animation: none; clip-path: none; opacity: 1; transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-home .dh-hero::after, .dh-home .dh-hero-title-line,
+  .dh-home .dh-hero-text > .dh-status, .dh-home .dh-hero-text > .dh-eyebrow,
+  .dh-home .dh-cta-row .dh-btn, .dh-home .dh-hero-photo::after,
+  .dh-home .dh-hero-photo figcaption, .dh-home .dh-browser,
+  .dh-home .dh-browser-url, .dh-home .dh-closing-inner, .dh-home .dh-footer,
+  .dh-home .dh-fix-name, .dh-home .dh-fix-desc, .dh-home .dh-fix-links a,
+  .dh-home .dh-card-desc, .dh-home .dh-card-links a, .dh-home .dh-card .dh-chip,
+  .dh-home .dh-phase-desc {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+  }
+  .dh-home .dh-hero::after { display: none; }
+  .dh-home .dh-hero-photo::after { transform: translate(14px, 14px); }
+}
+@media print {
+  .dh-home .dh-hero::after, .dh-home .dh-hero-title-line,
+  .dh-home .dh-hero-text > .dh-status, .dh-home .dh-hero-text > .dh-eyebrow,
+  .dh-home .dh-cta-row .dh-btn, .dh-home .dh-hero-photo figcaption,
+  .dh-home .dh-browser, .dh-home .dh-browser-url, .dh-home .dh-closing-inner,
+  .dh-home .dh-footer, .dh-home .dh-fix-name, .dh-home .dh-fix-desc,
+  .dh-home .dh-fix-links a, .dh-home .dh-card-desc, .dh-home .dh-card-links a,
+  .dh-home .dh-card .dh-chip, .dh-home .dh-phase-desc {
+    animation: none; clip-path: none; opacity: 1; transform: none;
+  }
+  .dh-home .dh-hero::after { display: none; }
+  .dh-home .dh-hero-photo::after { animation: none; transform: translate(14px, 14px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 991px) {
+  .dh-home .dh-hero-photo::after { transform: translate(10px, 10px); }
+}
+@media print and (max-width: 991px) {
+  .dh-home .dh-hero-photo::after { transform: translate(10px, 10px); }
 }
